@@ -276,11 +276,138 @@ td b{color:var(--fg);font-weight:700}
 .fg .bh.on .ex{stroke:var(--accent);stroke-width:2.4}
 .fg .flg2 text{fill:#c9d6ea;font:500 14px var(--f-body)}.fg .flg2 .sb text,.fg .flg2 .vb text{font-size:13px}
 .fg .fpl{fill:color-mix(in srgb,var(--accent) 28%,#060b14)}.fg .fpt{font-size:12.5px}
+
+.alogo{display:block;height:60px;width:auto;flex:none}.brand .bsub{border-left:1px solid var(--line2);padding-left:12px}
+@media (max-width:640px){.alogo{height:46px}.brand .bsub{display:none}}
+
+/* azioni del CAT ed escalation */
+.acts{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--line2);display:flex;flex-direction:column;gap:10px}
+.acts li{position:relative;display:flex;flex-direction:column;gap:2px}.acts li::before{content:'';position:absolute;left:-25px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--line2);border:2px solid var(--bg,#0a1220)}
+.acts li .num{font-size:11.5px;color:var(--muted)}.acts li b{font-size:14px}
+.acts li.k0::before{background:var(--warn)}.acts li.krem_ko::before,.acts li.ktel_ko::before,.acts li.kmsg::before{background:var(--warn)}.acts li.kprog::before,.acts li.kparts::before,.acts li.krem_ok::before,.acts li.ktel_ok::before,.acts li.kpresa::before{background:var(--ok)}
+.acts li.ks::before{background:var(--crit)}.acts li.ks b{color:var(--crit)}
+.escbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 18px;border-radius:14px;border:1.5px solid var(--crit);background:color-mix(in srgb,var(--crit) 12%,transparent);cursor:pointer;text-align:left;width:100%;color:var(--fg);font:inherit}
+.escbar .ei{width:34px;height:34px;border-radius:50%;background:var(--crit);display:grid;place-items:center;color:#fff;font-weight:900;flex:none;animation:sfpa 1.6s infinite}
+.escbar b{font-size:16px}.escbar .go{margin-left:auto;color:var(--crit);font-weight:800}
+.escg{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px}
+.escc{display:flex;flex-direction:column;gap:10px;background:var(--inset);border:1px solid var(--line2);border-left:5px solid;border-radius:14px;padding:14px 16px}
+.escc.red{border-left-color:var(--crit)}.escc.orange{border-left-color:var(--warn)}.escc.yellow{border-left-color:#e8cf4a}.escc.ok,.escc.active{border-left-color:var(--ok)}
+.escc h4{margin:0;font-size:16px}.escc .why{font-size:14px;color:var(--soft);line-height:1.45;margin:0}
+.escc .meta{display:flex;flex-wrap:wrap;gap:6px}.escc .wz-btns{margin:0}
+.rule{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.rule>div{background:var(--inset);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--soft);line-height:1.45}.rule b{display:block;color:var(--fg);margin-bottom:3px}
+.urg{display:flex;flex-direction:column;gap:12px;border:2px solid var(--crit);border-radius:16px;padding:16px;background:color-mix(in srgb,var(--crit) 9%,transparent)}
+.urg .uh{display:flex;align-items:center;gap:12px}.urg .uh h2{margin:0;font-size:19px;color:var(--crit)}
+.urgc{display:flex;flex-direction:column;gap:10px;background:var(--panel,#0e1626);border-radius:12px;padding:14px}
+.urgc blockquote{margin:0;padding:10px 12px;border-left:3px solid var(--crit);background:var(--inset);border-radius:0 10px 10px 0;font-size:14.5px;line-height:1.45}
+.urgc.done{opacity:.85;border:1px solid color-mix(in srgb,var(--ok) 50%,transparent)}
+.actbtns{display:flex;flex-wrap:wrap;gap:8px}
+.ctip{position:fixed;z-index:999;max-width:300px;background:#0b1322;border:1px solid var(--accent);border-radius:10px;padding:9px 12px;box-shadow:0 8px 24px rgba(0,0,0,.5);pointer-events:none;display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.4;color:var(--soft)}
+.ctip b{color:var(--fg);font-size:14px}.circ .cn[data-tip]{cursor:help}.circ .cn[data-tip]:hover circle,.circ .cn[data-tip]:focus circle{fill:var(--accent);stroke:var(--accent)}.circ .cn[data-tip]:hover text{fill:#06101f}
+
+/* da cat.html: diagnosi e componenti condivisi */
+
+.ucards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.uc{padding:14px 16px;display:flex;flex-direction:column;gap:10px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;transition:border-color .2s,transform .2s}
+.uc:hover{border-color:color-mix(in srgb,var(--accent) 50%,transparent);transform:translateY(-2px)}
+.uc.a{border-color:color-mix(in srgb,var(--warn) 45%,transparent)}.uc.c{border-color:color-mix(in srgb,var(--crit) 50%,transparent)}
+.uc-h{display:flex;justify-content:space-between;gap:8px;align-items:center}.uc-h b{font-size:14px}
+.uc-kv{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:12px}.uc-kv div{display:flex;justify-content:space-between;gap:6px}.uc-kv span:first-child{color:var(--muted)}.uc-kv span:last-child{color:var(--soft);font-weight:600;font-family:var(--f-num)}
+.dg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:980px){.dg{grid-template-columns:1fr}}
+.step{display:flex;gap:12px;background:var(--inset);border-radius:12px;padding:11px 12px;align-items:flex-start}
+.step .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--line2);font:800 12px var(--f-num);flex:none}
+.step.ok .n{background:var(--ok);color:#04150c}.step.ko .n{background:var(--warn);color:#140d05}
+.step .m{flex:1;display:flex;flex-direction:column;gap:3px;font-size:13px}.step .m span{color:var(--muted);font-size:12.5px}
+.yn{display:flex;gap:4px;flex:none}.yn button{border:1px solid var(--line2);background:var(--card);border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;min-height:32px}
+.yn button[aria-pressed=true].y{background:var(--ok);border-color:var(--ok);color:#04150c}.yn button[aria-pressed=true].k{background:var(--warn);border-color:var(--warn);color:#140d05}
+.cause{display:flex;flex-direction:column;gap:6px;background:var(--inset);border-radius:12px;padding:10px 12px;border:1px solid transparent}
+.cause.best{border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+.cause .h{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:600;color:var(--fg)}
+.cause .t{height:6px;background:var(--card);border-radius:3px;overflow:hidden}.cause .t i{display:block;height:100%;background:var(--accent)}
+.photo{position:relative;border-radius:14px;overflow:hidden;background:#fff}
+.photo img{display:block;width:100%}
+.hot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid var(--crit);box-shadow:0 0 0 6px color-mix(in srgb,var(--crit) 30%,transparent);animation:hp 1.4s infinite}
+@keyframes hp{50%{box-shadow:0 0 0 14px color-mix(in srgb,var(--crit) 0%,transparent)}}
+.bag{display:flex;flex-direction:column;gap:6px}.bag label{display:flex;gap:10px;align-items:center;background:var(--inset);border-radius:10px;padding:9px 12px;font-size:13px;cursor:pointer}
+.bag input{width:18px;height:18px;accent-color:var(--ok)}.bag input:checked+span{color:var(--dim);text-decoration:line-through}
+.cmd{padding:16px;display:flex;flex-direction:column;gap:10px}
+.cmd b{font-size:14px}.cmd .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.log{display:flex;flex-direction:column;gap:6px;font-size:12.5px}.log div{display:flex;gap:10px;background:var(--inset);border-radius:9px;padding:7px 10px}.log time{color:var(--dim);font-family:var(--f-num);flex:none}
+.pend .dot{background:var(--accent);animation:pulse 1s infinite}
+.gwok{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--ok)}
+
+/* diagnosi guidata */
+.hero{padding:22px 24px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;border-color:color-mix(in srgb,var(--crit) 35%,var(--line))}
+@media (max-width:980px){.hero{grid-template-columns:1fr}}
+.hero-l{display:flex;flex-direction:column;gap:14px}.hero-r{display:flex;flex-direction:column;gap:14px}
+.hero-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.pulse-chip{display:inline-flex;gap:8px;align-items:center;border:1.5px solid var(--crit);color:var(--crit);border-radius:100px;padding:5px 12px;font:800 11.5px var(--f-body);letter-spacing:.04em}
+.pulse-chip .dot{background:var(--crit);animation:pulse 1.2s infinite}
+.hero-t{margin:0;font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:800;text-wrap:balance}
+.sevpill{display:inline-flex;align-items:center;border-radius:100px;padding:4px 12px;font:800 11px var(--f-body);color:#fff;background:var(--crit)}
+.sevpill.warn{background:var(--warn);color:#1a1205}.sevpill.notice{background:var(--notice);color:#1a1605}
+.kr{background:var(--inset);border:1px solid var(--line2);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.kr-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.kr-v{font-size:28px;font-weight:600}
+.kr-bar{position:relative;height:10px;border-radius:5px;background:color-mix(in srgb,var(--crit) 55%,var(--inset))}
+.kr-bar i{position:absolute;top:0;bottom:0;background:var(--ok);border-radius:5px}
+.kr-bar b{position:absolute;top:50%;width:6px;height:22px;margin:-11px 0 0 -3px;border-radius:3px;background:var(--fg);box-shadow:0 0 0 3px var(--card)}
+.dx p,.plain p{margin:4px 0 0;font-size:14.5px;line-height:1.6;color:var(--soft)}.dx b{color:var(--fg)}
+.plain{background:color-mix(in srgb,var(--accent) 8%,var(--inset));border-radius:12px;padding:12px 14px}
+.dont{background:color-mix(in srgb,var(--crit) 14%,var(--inset));border:1px solid color-mix(in srgb,var(--crit) 45%,transparent);border-radius:12px;padding:11px 14px;font-size:13.5px;color:#ffd7dc}.dont b{color:var(--crit);margin-right:6px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tl{background:var(--inset);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}.tl b{font-size:18px;font-weight:600}.tk{font-size:11.5px;font-weight:700}
+.bagbox{background:var(--inset);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.bi{display:flex;gap:10px;align-items:flex-start;font-size:13px;cursor:pointer}.bi input{width:18px;height:18px;accent-color:var(--ok);margin-top:1px}.bi input:checked+span{opacity:.5;text-decoration:line-through}
+.toolrow{display:flex;gap:6px;flex-wrap:wrap}.tool{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:600;color:var(--soft);background:var(--card);border:1px solid var(--line2);border-radius:8px;padding:5px 9px}
+.wz{padding:20px 22px;display:flex;flex-direction:column;gap:14px;border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.wz-h{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap}.wz-h h3{margin:4px 0 0;font-size:22px;font-weight:800;line-height:1.2}
+.dots{display:flex;gap:6px;align-items:center}.dots i{width:28px;height:6px;border-radius:3px;background:var(--line2)}.dots i.d{background:var(--accent)}.dots i.c{background:var(--fg)}.dots i.end{width:14px;border-radius:50%;height:14px}.dots i.end.c{background:var(--ok)}
+.trail{display:flex;gap:6px;flex-wrap:wrap}.tr{font-size:12px;color:var(--muted);background:var(--inset);border-radius:8px;padding:4px 9px}.tr b{margin-left:4px}.tr.y b{color:var(--ok)}.tr.n b{color:var(--warn)}
+.wz-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:22px;align-items:start}
+@media (max-width:900px){.wz-b{grid-template-columns:1fr}}
+.wz-b.stk{grid-template-columns:1fr}.wz-b.stk .wz-main{max-width:900px}
+.wz-main{display:flex;flex-direction:column;gap:12px}
+.why{margin:0;font-size:15px;line-height:1.6;color:var(--soft)}.why b{color:var(--fg)}
+.howl,.fixl{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--soft);line-height:1.5}
+.expect{background:color-mix(in srgb,var(--ok) 10%,var(--inset));border:1px solid color-mix(in srgb,var(--ok) 35%,transparent);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}.expect b{font-size:15px;font-family:var(--f-num);font-weight:600}
+.q{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:var(--inset);border-radius:14px;padding:14px 16px;font-size:16px;font-weight:700}
+.qa{display:flex;gap:10px}.ans{min-width:96px;min-height:48px;border-radius:12px;font-size:16px;font-weight:800;border:2px solid}
+.ans.y{background:color-mix(in srgb,var(--ok) 16%,transparent);border-color:var(--ok);color:var(--ok)}.ans.n{background:color-mix(in srgb,var(--warn) 14%,transparent);border-color:var(--warn);color:var(--warn)}
+.ans:hover{filter:brightness(1.25)}
+.sidet{margin-bottom:10px}.sidec svg{display:block;width:100%;height:auto}.wz-side{display:flex;flex-direction:column;gap:8px}
+.ph{margin:0;display:flex;flex-direction:column;gap:6px}
+.found{background:color-mix(in srgb,var(--ok) 10%,var(--inset));border:1px solid color-mix(in srgb,var(--ok) 40%,transparent);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}.found h2{margin:0;font-size:24px;font-weight:800}
+.partc{display:flex;flex-direction:column;gap:2px;background:var(--inset);border:1px solid var(--line2);border-radius:12px;padding:10px 14px}.partc b{font-size:15px}
+.wz-btns{display:flex;gap:8px;flex-wrap:wrap}
+.symg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}
+.symb{display:flex;gap:12px;align-items:center;text-align:left;background:var(--inset);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:64px}
+.symb:hover{border-color:var(--line2)}.symb.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--inset))}
+.symb b{display:block;font-size:14px}.symb small{color:var(--muted);font-size:12px}
+.si{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--card);color:var(--accent);flex:none}
+.saf{padding:14px 18px}.saf summary{cursor:pointer;font-weight:700;font-size:13.5px;display:flex;gap:10px;align-items:center}
+.saf-b{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin-top:14px}
+.gl{margin:6px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13px}.gl dt{font-weight:700;color:var(--fg)}.gl dd{margin:0;color:var(--soft)}
+
+
+.supb{display:flex;flex-direction:column;gap:8px;border-radius:12px;padding:12px 14px;border:1px dashed var(--line2);background:var(--inset);margin-top:6px}
+.supb.ask{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}.supb.ask span{color:var(--soft);font-size:14px}
+.supb.sent{border:1.5px solid var(--accent);border-style:solid;background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.supb.oem{border:1.5px solid #b48cff;border-style:solid;background:color-mix(in srgb,#b48cff 8%,transparent)}.supb.oem b{color:#d2b8ff}
+.supb blockquote{margin:0;padding:8px 10px;border-left:3px solid #b48cff;background:var(--inset);border-radius:0 8px 8px 0;font-size:14px}
+.supbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 18px;border-radius:14px;border:1.5px solid #b48cff;background:color-mix(in srgb,#b48cff 12%,transparent);cursor:pointer;text-align:left;width:100%;color:var(--fg);font:inherit;margin-top:10px}
+.supbar .ei{width:34px;height:34px;border-radius:50%;background:#b48cff;display:grid;place-items:center;color:#14092a;font-size:17px;flex:none}.supbar b{font-size:16px}.supbar .go{margin-left:auto;color:#d2b8ff;font-weight:800}
+.mflag{cursor:pointer}.mflag path{fill:var(--crit);stroke:#fff;stroke-width:1.5;stroke-linejoin:round;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--crit) 80%,transparent));animation:mflag 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+.mflag text{fill:#fff;font:900 14px var(--f-body);pointer-events:none}@keyframes mflag{50%{transform:scale(1.15)}}
+.mappop{position:absolute;left:12px;right:12px;bottom:12px;z-index:5;display:flex;flex-direction:column;gap:10px;background:#0b1322;border:2px solid var(--crit);border-radius:14px;padding:14px;box-shadow:0 12px 30px rgba(0,0,0,.55);max-height:calc(100% - 24px);overflow:auto}
+.mappop blockquote{margin:0;padding:10px 12px;border-left:3px solid var(--crit);background:var(--inset);border-radius:0 10px 10px 0;font-size:14px;line-height:1.45}
+.mappop .x{position:absolute;top:8px;right:10px;background:none;border:none;color:var(--soft);font-size:20px;cursor:pointer}
+.mappop.done{border-color:var(--ok)}
 </style></head><body>
 <div class="wrap">
 <header class="top">
-  <div class="brand"><div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0a1220" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg></div>
-  <div><b>ATHEMIS</b><span class="label">Casa madre · REVIS · flotta Confida MB</span></div></div>
+  <div class="brand"><img class="alogo" src="data:image/webp;base64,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" alt="Athemis srl · Energy Intelligence" width="133" height="45">
+  <div class="bsub"><span class="label">Casa madre · REVIS · flotta Confida MB</span></div></div>
   <nav class="tabs" role="tablist" aria-label="Viste">
     <button class="tab" role="tab" data-go="flotta">Flotta</button>
     <button class="tab" role="tab" data-go="qualita">Qualità prodotto</button>
@@ -289,6 +416,7 @@ td b{color:var(--fg);font-weight:700}
   <div class="right"><span class="pill demo" title="Dati di esempio in attesa della mappa Modbus e dei primi impianti collegati">Dati simulati</span><span class="pill num" id="clock"></span><span class="pill live"><span class="dot"></span>LIVE</span></div>
 </header>
 <section class="card strip" id="strip"></section>
+<div id="esc-bar"></div><div id="sup-bar"></div>
 
 <main id="v-flotta" class="view">
   <div class="split">
@@ -326,6 +454,8 @@ td b{color:var(--fg);font-weight:700}
 
 <main id="v-assistenza" class="view" hidden>
   <div style="display:flex;flex-direction:column;gap:18px">
+    <section id="sup" class="card panel" style="gap:14px"></section>
+    <section id="esc" class="card panel" style="gap:14px"></section>
     <section class="card strip" id="a-kpi"></section>
     <div class="grid3">
       <div class="card panel"><span class="label">Tempo medio di risoluzione in garanzia</span><span class="sub">Dalla segnalazione Athemis alla chiusura, per centro assistenza</span><div class="list" id="a-mttr"></div></div>
@@ -567,13 +697,13 @@ setAlarm('CF-1002','HP',38,{eff:.97});
 setAlarm('CF-1005','FLW',95);
 setAlarm('CF-1011','COP',60*24*9,{eff:.79});
 setAlarm('CF-1014','LP',210);
-setAlarm('CF-1018','HYD',300);
-setAlarm('CF-1023','DEF',72);
+setAlarm('CF-1018','HYD',60*24*2+500);
+setAlarm('CF-1023','DEF',60*24*5+120);
 setAlarm('CF-1009','INV',25);
 setAlarm('CF-1035','COP',60*24*12,{eff:.81});
-setAlarm('CF-1040','FAN',60*20);
+setAlarm('CF-1040','FAN',60*24*4+180);
 setAlarm('CF-1044','COM',140);
-setAlarm('CF-1047','FLW',60*31);
+setAlarm('CF-1047','FLW',60*24*3+600);
 setAlarm('CF-1031','TS',60*6);
 setAlarm('CF-1053','PP',180,{inst:Date.now()-9*DAY,wEnd:Date.now()+721*DAY,hours:61,starts:24,iv:[]});
 FLEET.find(x=>x.id==='CF-1053').iv=[{d:Date.now()-9*DAY,type:'Avviamento',cat:'C1',code:'—',desc:'Prima accensione e collaudo',parts:[],h:0,remote:false,w:true}];
@@ -583,6 +713,39 @@ setAlarm('CF-1001','LPR',55);
 setAlarm('CF-1003','P4',40);
 setAlarm('CF-1010','DEF',60*5);
 setAlarm('CF-1054','LIQ',42);
+
+/* ===== azioni del CAT sugli allarmi ed escalation alla casa madre ===== */
+const ACTT={presa:['Presa in carico','clip'],tel_ko:['Telefonata al cliente: nessuna risposta','phx'],msg:['SMS / e-mail al cliente: nessuna risposta','mail'],tel_ok:['Cliente contattato','phone'],
+  rem_ko:['Intervento da remoto non risolutivo: serve intervento sul campo','wifi'],rem_ok:['Risolto da remoto','wifi'],prog:['Intervento sul campo programmato','cal'],parts:['Ricambio ordinato','box']};
+const H36=36e5;
+function seedActs(id,list,soll){const u=FLEET.find(x=>x.id===id);u.acts=list.map(([h,t,n])=>({d:Date.now()-h*H36,t,n:n||''}));if(soll)u.soll=soll.map(([h,txt])=>({d:Date.now()-h*H36,txt,ans:null}));}
+seedActs('CF-1035',[]);
+seedActs('CF-1047',[]);
+seedActs('CF-1040',[[90,'tel_ko','Squilla a vuoto'],[66,'tel_ko','Segreteria, lasciato messaggio'],[50,'msg','SMS con richiesta di richiamata']]);
+seedActs('CF-1023',[[118,'presa'],[100,'rem_ko','Forzato uno sbrinamento e alzato il ritardo: la batteria si riempie ancora di ghiaccio. Serve verifica sonda T3 e scarico condensa sul posto']]);
+seedActs('CF-1011',[[200,'presa'],[150,'rem_ko','Curva climatica abbassata da remoto: COP ancora al 79%. Serve pulizia della batteria sorgente alettata sul posto']],
+  [[20,'Allarme aperto da 9 giorni su unità in garanzia. Il vostro intervento da remoto non ha risolto e da 6 giorni non risulta un intervento sul campo programmato. Vi chiediamo di programmarlo entro 48 ore o di indicarci il motivo.']]);
+seedActs('CF-1018',[[58,'presa'],[56,'tel_ok','Cliente avvisato, pressione impianto a 0,6 bar'],[54,'prog','Giovedì mattina: ricerca perdita e verifica vaso di espansione']]);
+seedActs('CF-1014',[[3,'presa']]);
+FLEET.find(x=>x.id==='CF-1001').sup={d:Date.now()-1.6*H36,flow:'LPC',V:{tliq:20,tin:20,tout:19.4,eev:96,sh:14},steps:['a','b','c','e'],res:'eevblk',status:'nuova',notes:{},
+  msg:'Ho seguito tutta la guida: la carica c\'è (sottoraffreddamento 6 K) e il filtro è pulito (0,6 K). Athemis indica valvola di espansione ostruita, ma il corpo valvola l\'abbiamo sostituito 10 giorni fa e il blocco di bassa si ripresenta. Prima di cambiarla di nuovo vorrei un vostro parere.'};seedActs('CF-1002',[[0.4,'presa']]);
+let ESCTHR=48;
+function escal(u,thr){
+  thr=thr||ESCTHR;if(!u.alarm)return null;const now=Date.now(),age=(now-u.since)/H36;if(age<thr)return null;
+  const A=u.acts||[],d=h=>hrs(h),inW=warr(u)[0]==='ok';const base={age,inW};
+  if(!A.length)return Object.assign(base,{lv:'red',t:'Nessuna azione del centro assistenza',w:`Allarme aperto da ${d(age)}: il centro assistenza non ha registrato né un contatto con il cliente né un intervento da remoto.`});
+  if(A.some(a=>['prog','parts','rem_ok'].includes(a.t))){const p=[...A].reverse().find(a=>['prog','parts','rem_ok'].includes(a.t));return Object.assign(base,{lv:'ok',t:ACTT[p.t][0],w:p.n});}
+  const last=A[A.length-1],since=(now-last.d)/H36,rk=[...A].reverse().find(a=>a.t==='rem_ko');
+  if(rk&&(now-rk.d)/H36>48)return Object.assign(base,{lv:'orange',t:'Serve intervento sul campo, non ancora programmato',w:`Il centro assistenza è intervenuto da remoto ${d((now-rk.d)/H36)} fa senza risolvere: serve andare sul posto, ma da allora non risulta un intervento programmato.`});
+  const ko=A.filter(a=>a.t==='tel_ko'||a.t==='msg');
+  if(ko.length&&!A.some(a=>a.t==='tel_ok'))return Object.assign(base,{lv:'yellow',t:'Cliente non raggiungibile',w:`Il centro assistenza ha provato a contattare il cliente ${ko.length} volte, l'ultima ${d((now-ko[ko.length-1].d)/H36)} fa. Vale come azione: nessun sollecito al centro assistenza.`});
+  return Object.assign(base,{lv:'active',t:'Centro assistenza al lavoro',w:`Ultima azione ${d(since)} fa: ${ACTT[last.t][0].toLowerCase()}.`});
+}
+const ESCLV={red:['Senza azioni','crit'],orange:['Sul campo da programmare','warn'],yellow:['Cliente non raggiungibile','idle'],active:['In lavorazione','mode'],ok:['Intervento programmato','ok']};
+function actsHTML(u){
+  const A=(u.acts||[]).map(a=>({...a,k:'a'})).concat((u.soll||[]).map(x=>({d:x.d,t:'soll',n:x.txt,k:'s',ans:x.ans}))).sort((a,b)=>a.d-b.d);
+  return `<ol class="acts">${u.alarm?`<li class="k0"><span class="num">${fmtDT(u.since)}</span><b>Allarme segnalato da Athemis</b><span class="sub">${esc(KB[u.alarm].t)}</span></li>`:''}${A.map(a=>`<li class="${a.k==='s'?'ks':'k'+a.t}"><span class="num">${fmtDT(a.d)}</span><b>${a.k==='s'?'Sollecito della casa madre REVIS':ACTT[a.t][0]}</b>${a.n?`<span class="sub">${esc(a.n)}</span>`:''}${a.k==='s'&&a.ans?`<span class="sub" style="color:var(--ok)">Risposta del CAT ${fmtDT(a.ans)}</span>`:''}</li>`).join('')||''}</ol>${!A.length?'<p class="sub">Nessuna azione registrata dal centro assistenza.</p>':''}`;
+}
 [['CF-1029',2],['CF-1050',4]].forEach(([id,d])=>{const u=FLEET.find(x=>x.id===id);u.status='off';u.last=Date.now()-d*DAY;});
 FLEET.find(x=>x.id==='CF-1008').eff=.86;
 
@@ -688,7 +851,7 @@ function geoInset(w,h,bb){
   const[ax,ay]=xy(bb[0],bb[3]),[bx,by]=xy(bb[1],bb[2]);
   return `<g class="geo-inset"><rect x="${ox-8}" y="${oy-30}" width="${Math.max(P.W*s+16,112)}" height="${P.H*s+38}" rx="10"/>${ITALY.map(poly=>`<path d="M${poly.map(([lo,la])=>xy(lo,la).map(v=>v.toFixed(1)).join(',')).join('L')}Z"/>`).join('')}<rect class="geo-zone" x="${ax-3}" y="${ay-3}" width="${bx-ax+6}" height="${by-ay+6}" rx="2"/><text x="${ox-2}" y="${oy-14}">Sei qui: Lombardia</text></g>`;
 }
-function drawMap(svg,units,{bbox=[6.4,18.7,36.5,47.2],onClick,sel,tipEl,labels,geo}={}){
+function drawMap(svg,units,{bbox=[6.4,18.7,36.5,47.2],onClick,sel,tipEl,labels,geo,flag,onFlag}={}){
   const P=proj(bbox),box=svg.getBoundingClientRect(),S=Math.min(box.width/P.W,box.height/P.H)||40;
   const ox=(box.width-P.W*S)/2,oy=(box.height-P.H*S)/2,xy=(lo,la)=>{const[a,b]=P.p(lo,la);return[ox+a*S,oy+b*S];};
   const sm=box.width<480;let g=geo?geoBase(xy,S,sm):'';if(!geo)g+=ITALY.map(poly=>`<path class="land" d="M${poly.map(([lo,la])=>xy(lo,la).map(v=>v.toFixed(1)).join(',')).join('L')}Z"/>`).join('');
@@ -698,8 +861,11 @@ function drawMap(svg,units,{bbox=[6.4,18.7,36.5,47.2],onClick,sel,tipEl,labels,g
   g+=order.reverse().map(u=>{const[x,y]=xy(u.lon,u.lat);const st=u.status,c=SCOL[st];
     return `<g class="mk${sel===u.id?' sel':''}" data-id="${u.id}" tabindex="0" role="button" aria-label="${u.id} ${esc(u.city)}">${st==='crit'||st==='warn'?`<circle class="halo" cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`:''}<circle class="c" cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x}" cy="${y}" r="${r+9}" fill="transparent"/></g>`;}).join('');
   if(labels){const seen={},pl=[];[...units].sort((a,b)=>(b.status!=='ok')-(a.status!=='ok')).forEach(u=>{if(seen[u.city])return;seen[u.city]=1;const[x,y]=xy(u.lon,u.lat);if(pl.some(([px,py])=>Math.abs(px-x)<110&&Math.abs(py-y)<16))return;pl.push([x,y]);g+=`<text x="${x+r+5}" y="${y+4}" style="fill:var(--muted);font:600 11px var(--f-body);pointer-events:none">${esc(u.city)}</text>`;});}
+  if(flag)units.filter(flag).forEach(u=>{const[x,y]=xy(u.lon,u.lat),fx=x+r+3,fy=y-r-4;
+    g+=`<g class="mflag" data-flag="${u.id}" tabindex="0" role="button" aria-label="Sollecito della casa madre su ${u.id}"><path d="M${fx} ${fy-24} L${fx+14} ${fy} L${fx-14} ${fy}Z" /><text x="${fx}" y="${fy-4}" text-anchor="middle">!</text></g>`;});
   if(geo&&!sm)g+=geoInset(box.width,box.height,bbox);
   svg.innerHTML=g;
+  svg.querySelectorAll('.mflag').forEach(m=>{const go=e=>{e.stopPropagation();onFlag&&onFlag(m.dataset.flag);};m.addEventListener('click',go);m.addEventListener('keydown',e=>{if(e.key==='Enter')go(e);});});
   svg.querySelectorAll('.mk').forEach(m=>{const u=FLEET.find(x=>x.id===m.dataset.id);
     m.addEventListener('click',()=>onClick&&onClick(u.id));m.addEventListener('keydown',e=>{if(e.key==='Enter')onClick&&onClick(u.id);});
     if(tipEl){m.addEventListener('mouseenter',()=>{const[s,l]=stLabel(u);const[x,y]=xy(u.lon,u.lat);tipEl.hidden=false;
@@ -827,11 +993,37 @@ function baseCircuit(u,L,hl){
   return frigoSVG(Object.assign(frigoData(u,L),{hl:b}));
 }
 
+const CDESC={comp:'Compressore rotativo inverter a R290: aspira il gas a bassa pressione e lo comprime ad alta pressione e temperatura.',
+ tp:'Sonda sul tubo di scarico del compressore (5 kΩ a 90 °C). Sopra 115 °C ferma l\'unità (P4).',
+ th:'Sonda sul tubo di aspirazione: con L-SEN serve a calcolare il surriscaldamento che regola la valvola di espansione.',
+ hpsw:'Interruttore di sicurezza: si apre a 3,5 MPa (35 bar) e ferma il compressore (P1). Si richiude sotto 2,6 MPa.',
+ hsen:'Trasduttore di alta pressione: legge la pressione di condensazione. Uscita 0,87 × P[MPa] + 0,5 V.',
+ fourway:'Inverte il giro del refrigerante: riscaldamento, raffreddamento e sbrinamento.',
+ lsen:'Trasduttore di bassa pressione: sotto 0,13 MPa ferma l\'unità (P0). Uscita 2 × P[MPa] + 0,5 V.',
+ t4:'Sonda della temperatura dell\'aria esterna (10 kΩ a 25 °C): usata per curva climatica e sbrinamenti.',
+ coil:'Scambiatore con l\'aria esterna: in riscaldamento il gas evapora e prende calore, in raffreddamento condensa e lo cede.',
+ fan:'Ventilatore a velocità variabile: sotto 50 giri/min va in H6, dopo 10 volte in 2 ore in HH.',
+ t3:'Sonda sulla batteria sorgente alettata: decide inizio e fine dello sbrinamento.',
+ tl:'Sonda sul tubo della batteria lato liquido.',
+ filter:'Filtri sulla linea del liquido: trattengono sporco e umidità. Se intasati la valvola di espansione resta sottoalimentata.',
+ eev:'Valvola di espansione elettronica (0–480 passi): fa espandere il liquido e regola il surriscaldamento.',
+ t2:'Sonda sulla linea del liquido lato scambiatore a piastre.',
+ receiver:'Serbatoio che accumula il refrigerante liquido in eccesso nei diversi modi di funzionamento.',
+ twin:'Sonda del ritorno acqua dall\'impianto (ingresso dello scambiatore a piastre).',
+ heater:'Resistenza antigelo sullo scambiatore a piastre: protegge dal ghiaccio con aria molto fredda.',
+ t2b:'Sonda sul gas lato scambiatore a piastre.',
+ phx:'Scambiatore tra refrigerante e acqua: in riscaldamento il gas condensa e scalda l\'acqua dell\'impianto.',
+ twout:'Sonda della mandata acqua all\'impianto: è la temperatura che la macchina regola.',
+ purge:'Sfiato automatico dell\'aria nel circuito idraulico.',
+ fs:'Flussostato: senza portata sufficiente ferma la macchina (E8, dopo 3 volte E0).',
+ vessel:'Vaso di espansione da 8 l: assorbe la dilatazione dell\'acqua dell\'impianto.',
+ pump:'Circolatore elettronico del circuito acqua.',
+ psv:'Valvola di sicurezza tarata a 3 bar sul circuito acqua.'};
 const CNUM=Object.fromEntries(CIRC.map(c=>[c[1],c[0]]));const CNAME=Object.fromEntries(CIRC.map(c=>[c[1],c[2]]));
 function synoptic(u,L,hl,pins){
   const off=L.offline,run=L.run&&!off,H=c=>(Array.isArray(hl)?hl.includes(c):hl===c)?' hl':'';
   const v=(x,d)=>off||x==null?'—':NF(x,d);
-  const num=(c,x,y)=>CNUM[c]==null?'':`<g class="cn${H(c)}"><circle cx="${x}" cy="${y}" r="9"/><text x="${x}" y="${y+3.5}" text-anchor="middle">${CNUM[c]}</text></g>`;
+  const num=(c,x,y)=>CNUM[c]==null?'':`<g class="cn${H(c)}" data-tip="${CNUM[c]} · ${esc(CNAME[c])}|${esc(CDESC[c]||'')}" tabindex="0"><circle cx="${x}" cy="${y}" r="9"/><text x="${x}" y="${y+3.5}" text-anchor="middle">${CNUM[c]}</text></g>`;
   const sens=(c,x,y,lab,val,warn,pos)=>{pos=pos||'r';const tx=pos==='l'?x-10:x+10,an=pos==='l'?'end':'start',ty=pos==='a'?y-26:pos==='b'?y+14:y-8;const ax=pos==='a'||pos==='b'?x-8:tx,aa=pos==='a'||pos==='b'?'start':an;
     return `<g data-c="${c}" class="sn${H(c)}${SF(c)}"><rect x="${x-5}" y="${y-5}" width="10" height="10" rx="2"/>${num(c,pos==='l'?x+16:x-16,pos==='b'?y-16:y+16)}<text x="${ax}" y="${ty}" text-anchor="${aa}" class="stxt">${lab}</text><text x="${ax}" y="${ty+14}" text-anchor="${aa}" class="vtxt sm" ${warn?'style="fill:var(--warn)"':''}>${val}</text></g>`;};
   const p=(d,cls)=>`<path d="${d}" class="flow ${cls}"/>`;
@@ -1020,6 +1212,527 @@ function exClick(t,u,rerender){
   return false;
 }
 
+/* tooltip sui numeri dello schema */
+(function(){const t=document.createElement('div');t.className='ctip';t.hidden=true;document.addEventListener('DOMContentLoaded',()=>document.body.appendChild(t));if(document.body)document.body.appendChild(t);
+ const show=(el,x,y)=>{const[a,b]=el.getAttribute('data-tip').split('|');t.innerHTML=`<b>${a}</b>${b?`<span>${b}</span>`:''}`;t.hidden=false;const w=t.offsetWidth,h=t.offsetHeight;t.style.left=Math.min(innerWidth-w-8,Math.max(8,x+14))+'px';t.style.top=(y+h+20>innerHeight?y-h-12:y+16)+'px';};
+ document.addEventListener('mousemove',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el)show(el,e.clientX,e.clientY);else t.hidden=true;});
+ document.addEventListener('focusin',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el){const r=el.getBoundingClientRect();show(el,r.right,r.top);}});
+ document.addEventListener('focusout',()=>t.hidden=true);
+ document.addEventListener('touchstart',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el){const p=e.touches[0];show(el,p.clientX,p.clientY);}else t.hidden=true;},{passive:true});
+})();
+
+/* ===== Diagnosi guidata: percorso a domande per il tecnico che arriva dal mondo caldaie ===== */
+const HS={fan:[1,190,205],hp:[1,452,100],pump:[1,640,285],vessel:[1,530,75],comp:[1,445,270],phx:[1,530,290],water:[1,600,330],coil:[2,170,65],t3:[2,170,65],inv:[2,268,250],pcb:[2,335,400]};
+const HSN={fan:'Ventilatore DC',hp:'Pressostato di alta H-PRO, sulla linea di mandata',pump:'Pompa di circolazione',vessel:'Vaso di espansione 8 l',comp:'Compressore',phx:'Scambiatore a piastre (lato acqua)',water:'Attacchi acqua: il filtro a Y è sul ritorno, fuori dall\'unità',coil:'Batteria sorgente alettata',t3:'Sonda T3 sulla batteria alettata',inv:'Modulo inverter',pcb:'PCB principale e morsettiere'};
+const TOOLS={occhi:['Controllo visivo','<circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/>'],tester:['Tester','<rect x="6" y="2" width="12" height="20" rx="2"/><circle cx="12" cy="9" r="3"/><path d="M9 16h6"/>'],mano:['Manometro','<circle cx="12" cy="12" r="9"/><path d="m12 12 4-3"/>'],chiave:['Chiavi e cacciavite','<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5 2.5-2.5Z"/>'],app:['Lettura da Athemis','<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'],term:['Termometro a contatto','<path d="M12 14.5V5a2 2 0 1 0-4 0v9.5a4 4 0 1 0 4 0Z"/>']};
+const ico=(p,s=16)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+
+/* esiti: cosa fare quando il percorso arriva in fondo */
+const RES={
+ hpsw:{t:'Pressostato di alta guasto',fix:['Sostituisci il pressostato H-PRO','Prima di smontarlo verifica come è montato: se è su un attacco con valvola si cambia senza aprire il circuito, altrimenti serve un tecnico abilitato al R290','Riarma e segui il primo avviamento su Athemis'],parts:['hpsw'],time:'45 min'},
+ hpcircuit:{t:'Pressione di alta anomala a macchina ferma',fix:['Possibili incondensabili o carica eccessiva: non è un lavoro da fare senza abilitazione','Chiama un frigorista abilitato al R290 e lascia l\'unità ferma'],parts:[],fgas:true,time:'—'},
+ eev:{t:'Valvola di espansione elettronica',fix:['Controlla il connettore dell\'avvolgimento e l\'avvolgimento stesso','Se il corpo valvola è bloccato va sostituito: richiede di aprire il circuito R290'],parts:['eev'],fgas:true,time:'2 h'},
+ eevok:{t:'Valvola di espansione sbloccata',fix:['Il manuale indica di picchiettare il corpo valvola e ricollegare il connettore: fatto','Conferma l\'errore e controlla su Athemis che P1 non torni nelle prossime 24 ore'],parts:[],time:'20 min'},
+ fill:{t:'Pressione dell\'acqua troppo bassa',fix:['Rabbocca fino a 1,5–2 bar a impianto freddo','Se nelle ultime settimane è calata, segui anche il percorso «pressione impianto che cala»'],parts:[],time:'15 min'},
+ yf:{t:'Retina del filtro a Y sporca',fix:['Chiudi le valvole, svita il tappo e sfila la retina del filtro a Y','Lavala sotto l\'acqua corrente e rimontala rispettando il verso della freccia: nessun ricambio, si pulisce e basta','Sfiata, riporta la pressione a 1,5–2 bar e conferma l\'errore','Si sostituisce solo se la retina è rotta o il corpo è danneggiato: capita raramente'],parts:[],time:'30 min'},
+ air:{t:'Aria nell\'impianto',fix:['Sfiata dall\'unità esterna e dai punti alti dell\'impianto','Riporta la pressione a 1,5–2 bar e conferma l\'errore'],parts:[],time:'30 min'},
+ pump:{t:'Pompa di circolazione',fix:['Controlla il fusibile della pompa sulla PCB e la tensione al connettore','Se è alimentata ma ferma, sostituisci la pompa'],parts:['pump'],time:'1 h'},
+ valves:{t:'Valvole chiuse o circuito troppo resistente',fix:['Apri le valvole di intercettazione e controlla le valvole di non ritorno','Se l\'impianto ha troppe perdite di carico per la pompa interna serve una pompa aggiuntiva con separatore'],parts:[],time:'30 min'},
+ fs:{t:'Flussostato difettoso',fix:['Con portata presente il flussostato deve chiudere; se resta aperto (o sempre chiuso) va sostituito','Taratura: 6 ± 1 l/min sui 400-4/6/9, 10 ± 1 l/min sui 400-12/14'],parts:['fs'],time:'45 min'},
+ coil:{t:'Batteria sorgente alettata sporca',fix:['Pulisci con spazzola morbida o aria a bassa pressione, senza idropulitrice','Togli foglie e ostacoli davanti e dietro l\'unità','Il manuale chiede la pulizia almeno una volta l\'anno'],parts:[],time:'40 min'},
+ drain:{t:'Scarico condensa ghiacciato',fix:['Libera lo scarico e il letto di ghiaia sotto l\'unità','Dove gela, il manuale consiglia un cavo scaldante nel tubo di scarico'],parts:[],time:'30 min'},
+ lsen:{t:'Sensore di bassa pressione fuori taratura',fix:['Confronta L-SEN con un manometro sulla presa di servizio (solo se abilitato R290)','Se la lettura non coincide, sostituisci il sensore'],parts:['lsen'],fgas:true,time:'1 h'},
+ leak:{t:'Possibile perdita di refrigerante',fix:['Non ricaricare a occhio: con R290 la carica è di pochi etti e una ricarica sbagliata crea altri guasti','Cerca la perdita con un rilevatore adatto al R290 o chiama un frigorista abilitato'],parts:[],fgas:true,time:'—'},
+ psv:{t:'Valvola di sicurezza che scarica',fix:['Verifica che la pressione a impianto caldo non superi 3 bar: se sì, il vaso è scarico','Se la valvola gocciola anche a pressione normale, sostituiscila'],parts:['psv'],time:'30 min'},
+ vessel:{t:'Vaso di espansione scarico',fix:['Svuota il lato acqua dell\'unità e riporta la precarica a 1,5 bar','Se non tiene la precarica, la membrana è rotta: sostituisci il vaso'],parts:['vessel'],time:'45 min'},
+ wleak:{t:'Perdita sull\'impianto idraulico',fix:['Rabbocca e cerca la perdita su raccordi, valvole e collettori','Athemis segue la pressione per 48 ore e ti avvisa se cala ancora'],parts:[],time:'1 h'},
+ conn:{t:'Connettore della sonda T3',fix:['Ricollega il connettore sulla PCB principale (CN34)','Se era umido, asciugalo e proteggilo con nastro impermeabile'],parts:[],time:'20 min'},
+ t3:{t:'Sonda T3 guasta',fix:['Sostituisci la sonda e fissala bene sul tubo della batteria','Conferma l\'errore: E5 deve sparire subito'],parts:['t3'],time:'30 min'},
+ ice:{t:'Pala bloccata da ghiaccio o oggetti',fix:['Libera la pala e controlla che giri a mano senza toccare la griglia','Controlla lo scarico condensa: se gela si forma ghiaccio sotto la ventola'],parts:[],time:'20 min'},
+ wind:{t:'Vento forte contro l\'uscita aria',fix:['Con vento di 5 m/s o più contro l\'uscita il manuale chiede di ruotare l\'unità o fare una parete protettiva'],parts:[],time:'—'},
+ fanm:{t:'Motore del ventilatore guasto',fix:['Con il comando presente il motore non parte: sostituiscilo'],parts:['fan'],time:'1 h'},
+ grid:{t:'Calo di tensione dalla rete',fix:['Errore confermato da remoto: il compressore è ripartito','Consiglia al cliente una verifica dell\'impianto elettrico o del contratto di fornitura'],parts:[],remote:true,time:'5 min'},
+ inv:{t:'Modulo inverter',fix:['Con alimentazione e lato acqua corretti, controlla il modulo inverter (fusibile 30 A)','Se l\'errore si ripete, sostituisci il modulo'],parts:['inv'],time:'1,5 h'},
+ cable:{t:'Cavo BUS non adatto o posato male',fix:['Usa cavo schermato 3 × 0,75 mm² e tienilo lontano dai cavi a 230/400 V','Collega la schermatura come indicato dallo schema'],parts:[],time:'1 h'},
+ term:{t:'Morsetti del BUS allentati',fix:['Serra X/HA, Y/HB ed E su CN30'],parts:[],time:'20 min'},
+ restart:{t:'Riavvio dell\'unità',fix:['Spegni unità esterna e interna, attendi 3 minuti, riaccendi prima l\'esterna e poi l\'interna','Controlla su Athemis che HM024 resti sopra il 75%'],parts:[],time:'15 min'},
+ curve:{t:'Curva climatica troppo alta',fix:['Abbassa la pendenza della curva: puoi farlo anche da remoto dalla scheda Telecontrollo','Athemis controlla il rendimento nei 3 giorni seguenti'],parts:[],remote:true,time:'5 min'},
+ condensa:{t:'È condensa dello sbrinamento, è normale',fix:['Durante lo sbrinamento la batteria scioglie il ghiaccio: l\'acqua sotto l\'unità è normale','Spiega al cliente e verifica che lo scarico non si ostruisca'],parts:[],time:'10 min'},
+ plug:{t:'Spina del pressostato staccata',fix:['Ricollega la spina del pressostato di alta sulla PCB','Conferma l\'errore e segui il riavvio su Athemis'],parts:[],time:'15 min'},
+ eevdrv:{t:'Valvola di espansione che non si muove',fix:['Controlla connettore e bobina della EEV','Se la bobina è sana, il manuale indica la sostituzione della centralina inverter che la comanda'],parts:['eev','inv'],time:'1,5 h'},
+ pipeswap:{t:'Mandata e ritorno collegati al contrario',fix:['Inverti i collegamenti idraulici: il ritorno dall\'impianto entra dove c\'è il filtro a Y','Riempi, sfiata e riavvia: PP non deve ripresentarsi'],parts:[],time:'1 h'},
+ twswap:{t:'Sonde dell\'acqua scambiate o staccate',fix:['Rimetti Tw_out sull\'uscita e Tw_in sull\'ingresso dello scambiatore a piastre, ben inserite','Controlla su Athemis che la mandata torni più calda del ritorno'],parts:[],time:'30 min'},
+ fourway:{t:'Valvola 4 vie bloccata',fix:['Riavvia l\'unità per far commutare la valvola','Se resta bloccata va sostituita: richiede di aprire il circuito R290'],parts:['fourway'],fgas:true,time:'3 h'},
+ tp:{t:'Sonda Tp guasta',fix:['Sostituisci la sonda di scarico Tp (5 kΩ a 90 °C)','Rimettila bene nel pozzetto sul tubo di scarico'],parts:['tp'],time:'30 min'},
+ comp:{t:'Compressore guasto',fix:['Isolamento verso massa sotto 1 MΩ o corto tra i morsetti: il compressore va sostituito','Lavoro su circuito R290: serve un tecnico abilitato'],parts:['comp'],fgas:true,time:'4 h'},
+ volt:{t:'Tensione di rete fuori campo',fix:['Segnala al cliente di far verificare la fornitura o la linea','L\'unità riparte da sola quando la tensione torna tra 180 e 256 V'],parts:[],remote:true,time:'—'},
+ voltpcb:{t:'Misura di tensione della PCB',fix:['Con tensione corretta e morsetti a posto, il manuale indica la sostituzione della PCB principale'],parts:['pcb'],time:'1 h'},
+ mount:{t:'Vibrazioni dall\'installazione',fix:['Controlla piedini antivibranti, staffe e che l\'unità sia in bolla','Controlla che le tubazioni non tocchino pareti o carter'],parts:[],time:'30 min'}
+};
+/* percorsi: ogni passo ha una domanda con due risposte che portano al passo successivo o a un esito */
+const T=(o)=>o;
+const TREES={
+ HP:{start:'a',plain:'Pensa alla sicurezza di sovrapressione della caldaia. In riscaldamento la pompa di calore cede il calore all\'acqua nello scambiatore a piastre: se l\'acqua non passa, o il pressostato si guasta, la macchina si ferma per proteggersi. Il pressostato apre a 3,5 MPa (35 bar assoluti).',dont:'Non riarmare più volte di seguito senza aver trovato la causa.',
+  n:{a:T({t:'Leggi le pressioni su Athemis a macchina ferma',why:'A compressore fermo il propano ha la pressione che corrisponde alla temperatura dell\'aria, come una bombola al sole. Il manuale chiede di verificare che alta e bassa siano sotto 3,5 MPa.',how:['Apri la scheda Stato e guarda H-SEN e L-SEN'],tool:['app'],hs:'hp',cc:['hsen','lsen'],exp:(u,L)=>`H-SEN ${NF(L.hp,1)} bar · L-SEN ${NF(L.lp,1)} bar · con aria a ${NF(L.te,0)} °C ci si aspetta circa ${NF(psat(L.te),1)} bar su entrambi`,q:'Le pressioni sono vicine al valore atteso e ben sotto 35 bar?',y:'b',n:'=hpcircuit'}),
+     b:T({t:'Controlla la spina del pressostato',why:'Il manuale lo mette come primo controllo: una spina staccata o inserita male dà lo stesso errore di un pressostato rotto.',how:['Togli tensione e attendi 3 minuti','Controlla la spina del pressostato di alta sulla PCB (CN53)'],tool:['occhi'],hs:'pcb',cc:'hpsw',px:'pcb',exp:()=>`Spina inserita a fondo, cavo integro`,q:'La spina era staccata o inserita male?',y:'=plug',n:'c'}),
+     c:T({t:'Prova il pressostato con il tester',why:'Il pressostato è un interruttore: con pressione normale deve restare chiuso. Se è aperto con pressione bassa, è rotto.',how:['Stacca la spina e misura la continuità sui due fili del pressostato'],tool:['tester'],hs:'hp',cc:'hpsw',exp:()=>`Con pressione normale: contatto chiuso, circa 0 Ω`,q:'Il contatto è aperto?',y:'=hpsw',n:'d'}),
+     d:T({t:'Controlla il lato acqua',why:'In riscaldamento il manuale chiede se insieme a P1 è comparso anche E8/E0: poca acqua fa salire la pressione.',how:['Guarda lo storico errori (E8/E0)','Controlla pressione dell\'acqua, filtro a Y e sfiato'],tool:['app','mano','chiave'],hs:'water',cc:['yf','fs','pump'],exp:(u,L)=>`Portata attesa ${NF(MODELS[u.model].q,1)} l/min · pressione 1,5–2 bar`,q:'C\'era un E8/E0, il filtro sporco o aria?',y:'=yf',n:'e'}),
+     e:T({t:'Ascolta la valvola di espansione',why:'Il manuale usa questa prova: riavvia l\'unità e tieni la mano sulla bobina della valvola di espansione. Se lavora si sente un «clic».',how:['Riavvia l\'unità','Tieni la bobina della EEV e ascolta all\'accensione e allo spegnimento'],tool:['occhi'],hs:'hp',cc:'eev',px:'eev',exp:()=>`Si deve sentire un clic quando la valvola si muove`,q:'Senti il clic?',y:'=hpcircuit',n:'=eevdrv'})}},
+ LP:{start:'a',plain:'La pompa di calore «prende» il calore dall\'aria attraverso la batteria alettata. Se la batteria è sporca, ghiacciata o il ventilatore non gira, respira male e la pressione scende. Bassa pressione non vuol dire per forza che manca gas.',dont:'Non aggiungere refrigerante senza diagnosi: con R290 la carica è di pochi etti e una ricarica sbagliata causa altri guasti.',
+  n:{a:T({t:'Confronta i due sensori di pressione',why:'Il manuale parte da qui: a macchina ferma alta e bassa devono leggere lo stesso valore. Se no, è un sensore o la scheda.',how:['A unità ferma da qualche minuto leggi H-SEN e L-SEN su Athemis','Se servono conferme misura la tensione del sensore: Vout = 2 × P[MPa] + 0,5 V'],tool:['app','tester'],hs:'hp',cc:['hsen','lsen'],px:'lsen',exp:(u,L)=>`A macchina ferma entrambe circa ${NF(psat(L.te),1)} bar · L-SEN a ${NF(psat(L.te),1)} bar → circa ${NF(vL(psat(L.te)),2)} V`,q:'Le due pressioni coincidono?',y:'b',n:'=lsen'}),
+     b:T({t:'Guarda dove è installata l\'unità',why:'Spazio stretto, poca ventilazione, neve o ghiaccio intorno all\'unità impediscono all\'aria di passare.',how:['Controlla distanze da muri e ostacoli, neve, scarico condensa'],tool:['occhi'],hs:'coil',cc:'coil',exp:()=>`Aria libera davanti e dietro, niente neve o ghiaccio`,q:'L\'unità è soffocata o piena di ghiaccio?',y:'=drain',n:'c'}),
+     c:T({t:'Guarda la batteria sorgente alettata',why:'Foglie e polvere sulle alette bloccano lo scambio.',how:['Guarda il retro dell\'unità con una torcia'],tool:['occhi'],hs:'coil',cc:'coil',px:'coil',exp:(u,L)=>`Alette pulite · T3 ${NF(L.t3,1)} °C con aria a ${NF(L.te,1)} °C`,q:'È sporca o intasata?',y:'=coil',n:'d'}),
+     d:T({t:'Guarda il ventilatore in funzione',why:'Se il ventilatore non gira, la batteria non prende calore.',how:['Riavvia l\'unità e osserva il ventilatore'],tool:['occhi'],hs:'fan',cc:'fan',px:'fan',exp:(u,L)=>`Deve girare regolare (a regime 200–${MODELS[u.model].g==='c'?780:600} giri/min)`,q:'Il ventilatore gira normalmente?',y:'e',n:'=fanm'}),
+     e:T({t:'Ascolta la valvola di espansione',why:'Se la valvola non si muove il gas non arriva alla batteria.',how:['Riavvia e tieni la bobina della EEV: deve fare clic'],tool:['occhi'],hs:'hp',cc:'eev',px:'eev',exp:()=>`Clic all\'accensione e allo spegnimento`,q:'Senti il clic?',y:'=leak',n:'=eevdrv'})}},
+ FAN:{start:'a',plain:'Il ventilatore è a velocità variabile, come un circolatore elettronico: la scheda gli dà il comando e controlla che giri. Sotto 50 giri/min va in H6; 10 volte in 2 ore diventa HH e serve un riavvio manuale.',dont:'Non mettere le mani nella ventola senza aver tolto tensione.',
+  n:{a:T({t:'Controlla che la pala giri libera',why:'Ghiaccio, foglie o un oggetto bloccano la pala e il motore va in errore.',how:['Togli tensione e gira la pala a mano'],tool:['occhi'],hs:'fan',cc:'fan',px:'fan',exp:()=>`Deve girare libera senza toccare la griglia`,q:'La pala è bloccata?',y:'=ice',n:'b'}),
+     b:T({t:'Controlla i cavi del motore',why:'Il manuale parte dai collegamenti: un cavo staccato dà lo stesso errore di un motore rotto.',how:['Togli tensione e controlla il connettore del ventilatore sul modulo inverter'],tool:['occhi'],hs:'inv',cc:'fan',px:'inv',exp:()=>`Connettore inserito, cavo integro`,q:'Il cavo era staccato o collegato male?',y:'=term',n:'c'}),
+     c:T({t:'Misura gli avvolgimenti del motore',why:'Tra due morsetti del motore la resistenza ha un valore preciso: se è quasi zero il motore è in corto.',how:['Misura con il tester tra i morsetti del motore'],tool:['tester'],hs:'fan',cc:'fan',px:'fan',exp:()=>`Se la resistenza è sotto 10 Ω il motore è guasto`,q:'È sotto 10 Ω?',y:'=fanm',n:'d'}),
+     d:T({t:'Prova il modulo inverter',why:'È lui che alimenta il ventilatore. Il manuale dà una prova con il tester in posizione diodo.',how:['Togli tensione e attendi 10 minuti','Misura tra U, V, W e P, e tra N e U, V, W'],tool:['tester'],hs:'inv',cc:'fan',px:'inv',exp:()=>`Ogni misura tra 0,3 e 0,7 V · 0 o infinito = modulo guasto`,q:'Una delle misure è fuori?',y:'=inv',n:'=fanm'})}},
+ INV:{start:'a',plain:'Il compressore è comandato da un inverter, come un circolatore elettronico ma molto più potente. Se la tensione cala o il compressore fatica, l\'inverter si protegge (P3).',dont:'Non aprire il modulo inverter appena spenta la macchina: il manuale chiede di attendere 10 minuti.',
+  n:{a:T({t:'Guarda su Athemis quando è successo',why:'Se gli errori capitano sempre nelle stesse ore insieme a cali di tensione, la causa è la rete.',how:['Apri lo storico allarmi e la tensione registrata'],tool:['app'],hs:'inv',cc:'comp',px:'inv',exp:()=>`3 errori P3 tra le 18 e le 20, con tensione minima 196 V`,q:'Coincidono con cali di tensione?',y:'b',n:'c'}),
+     b:T({t:'Conferma l\'errore da remoto',why:'Se la causa è la rete, basta far ripartire la macchina e segnalarlo al cliente.',how:['Apri Telecontrollo e invia «Conferma errore»'],tool:['app'],hs:'inv',cc:'comp',exp:()=>`Il compressore riparte con correnti regolari`,q:'La macchina è ripartita regolarmente?',y:'=grid',n:'c'}),
+     c:T({t:'Misura la tensione in morsettiera',why:'Primo passo del manuale: sotto 198 V il compressore assorbe troppa corrente.',how:['Misura la tensione in ingresso sulla morsettiera sotto carico'],tool:['tester'],hs:'pcb',cc:'comp',px:'pcb',exp:()=>`Almeno 198 V`,q:'È sotto 198 V?',y:'=grid',n:'d'}),
+     d:T({t:'Confronta la corrente con la pinza',why:'Se la corrente misurata e quella letta dalla scheda (ODU current) differiscono di oltre 1,5 A, la scheda inverter misura male.',how:['Pinza amperometrica sul cavo di alimentazione L','Confronta con la corrente su Athemis'],tool:['tester','app'],hs:'inv',cc:'comp',px:'inv',exp:()=>`Differenza entro 1,5 A`,q:'La differenza supera 1,5 A?',y:'=inv',n:'e'}),
+     e:T({t:'Controlla il lato acqua',why:'Se insieme a P3 c\'è un E8/E0, il compressore sta lavorando con poca acqua.',how:['Storico errori, pressione acqua, filtro a Y'],tool:['app','chiave'],hs:'water',cc:['yf','fs'],exp:()=>`Nessun E8/E0 · acqua 1,5–2 bar`,q:'C\'erano errori di flusso o poca acqua?',y:'=yf',n:'f'}),
+     f:T({t:'Misura il compressore verso massa',why:'Un compressore con isolamento basso fa scattare la protezione di corrente.',how:['Togli tensione, stacca i cavi U, V, W del compressore','Misura la resistenza tra i morsetti e verso massa'],tool:['tester'],hs:'comp',cc:'comp',px:'comp',exp:()=>`Sopra 1 MΩ verso massa e nessun corto tra i morsetti`,q:'Trovi meno di 1 MΩ o un corto?',y:'=comp',n:'=inv'})}},
+ PP:{start:'a',plain:'È come montare al contrario mandata e ritorno su una caldaia: la macchina vede l\'acqua che torna più calda di quella che esce e si ferma. Su un\'unità appena installata è quasi sempre un errore di collegamento, non un guasto.',dont:'Non sostituire componenti prima di aver controllato tubi e sonde.',
+  n:{a:T({t:'Controlla i tubi di mandata e ritorno',why:'Primo controllo del manuale: tubo di ingresso e uscita invertiti sull\'unità.',how:['Segui i tubi dall\'unità all\'impianto: l\'ingresso (ritorno) è quello con il filtro a Y'],tool:['occhi'],hs:'water',cc:['twin','twout','yf'],exp:(u,L)=>`Tw_in ${NF(L.tr,1)} °C · Tw_out ${NF(L.tw,1)} °C: in riscaldamento la mandata deve essere la più calda`,q:'I tubi sono collegati al contrario?',y:'=pipeswap',n:'b'}),
+     b:T({t:'Controlla le sonde sullo scambiatore',why:'Le due sonde dell\'acqua si somigliano: se sono scambiate la macchina legge al contrario.',how:['Verifica che la sonda Tw_out sia sull\'uscita dello scambiatore a piastre e Tw_in sull\'ingresso'],tool:['occhi','term'],hs:'phx',cc:['twin','twout'],exp:()=>`Tw_out sull\'uscita acqua, Tw_in sull\'ingresso`,q:'Le sonde sono scambiate?',y:'=twswap',n:'c'}),
+     c:T({t:'Tocca i tubi della valvola 4 vie',why:'In riscaldamento la valvola deve mandare il gas caldo allo scambiatore. Il manuale chiede di sentire la temperatura dei tubi.',how:['Con la macchina in funzione tocca i tubi C ed E della valvola 4 vie'],tool:['term'],hs:'hp',cc:'fourway',px:'fourway',exp:()=>`Tubo C caldo e tubo E freddo indicano valvola bloccata`,q:'Il tubo C è caldo e il tubo E freddo?',y:'=fourway',n:'=twswap'})}},
+ P4:{start:'a',plain:'Il gas che esce dal compressore è sempre caldo, ma oltre 115 °C il compressore soffre. Spesso significa che il compressore aspira poco gas, come una caldaia che va in sovratemperatura per poca circolazione.',dont:'Non ricaricare refrigerante senza aver escluso la sonda Tp e senza abilitazione R290.',
+  n:{a:T({t:'Prova la sonda Tp all\'aria',why:'Il manuale indica una prova semplice: togli la sonda dal tubo e lasciala all\'aria per 10 minuti.',how:['Sfila la sonda Tp dal pozzetto sul tubo di scarico','Dopo 10 minuti confronta la lettura con la temperatura dell\'aria'],tool:['term','app'],hs:'comp',cc:'tp',px:'tp',exp:(u,L)=>`Deve leggere come l\'aria (${NF(L.te,0)} °C) entro 5 °C`,q:'La differenza supera 5 °C?',y:'=tp',n:'b'}),
+     b:T({t:'Controlla le sonde dell\'acqua',why:'Se Tw_out o Tw_in sono staccate, la macchina crede che l\'acqua sia fredda e spinge troppo.',how:['Verifica che le sonde siano ben inserite nei pozzetti'],tool:['occhi'],hs:'phx',cc:['twin','twout'],exp:()=>`Sonde inserite e con lettura simile a un termometro a contatto`,q:'Una sonda era staccata?',y:'=twswap',n:'c'}),
+     c:T({t:'Confronta la bassa pressione con la tabella',why:'Se la pressione di aspirazione è sotto i valori di riferimento del manuale, manca refrigerante.',how:['Leggi L-SEN su Athemis con la macchina in funzione'],tool:['app'],hs:'hp',cc:['lsen','th'],exp:(u,L)=>`L-SEN ${NF(L.lp,1)} bar con aria a ${NF(L.te,0)} °C · atteso circa ${NF(psat(L.te-6),1)} bar`,q:'È molto più bassa del valore atteso?',y:'=leak',n:'=eev'})}},
+ H7:{start:'a',plain:'Come una caldaia che va in blocco per tensione bassa: qui il limite è più stretto perché l\'inverter ha bisogno di una rete stabile.',dont:'Non accendere e spegnere in fretta: tra uno spegnimento e la riaccensione servono almeno 3 minuti.',
+  n:{a:T({t:'Misura la tensione in morsettiera',why:'Il blocco scatta sopra 265 V o sotto 172 V.',how:['Misura tra L e N sotto carico, se possibile nelle ore del blocco'],tool:['tester'],hs:'pcb',cc:'comp',px:'pcb',exp:(u,L)=>`Tra 180 e 256 V · minima registrata ${NF(L.volt,0)} V`,q:'La tensione è fuori campo?',y:'=volt',n:'b'}),
+     b:T({t:'Controlla i morsetti di alimentazione',why:'Un morsetto allentato fa cadere la tensione solo sotto carico.',how:['Togli tensione e serra i morsetti di alimentazione'],tool:['chiave'],hs:'pcb',cc:'comp',px:'pcb',exp:()=>`Morsetti serrati, nessun segno di surriscaldamento`,q:'Erano allentati o anneriti?',y:'=term',n:'=voltpcb'})}},
+ FLW:{start:'a',plain:'È lo stesso flussostato che conosci dalla caldaia: senza acqua che circola lo scambiatore non può lavorare. Quasi sempre il problema è lato acqua: pressione, filtro, aria, pompa.',dont:'Non escludere o ponticellare il flussostato per far partire la macchina: lo scambiatore può gelare.',
+  n:{a:T({t:'Controlla la pressione dell\'acqua',why:'Sotto 1 bar la pompa gira a vuoto e la portata crolla.',how:['Leggi il manometro a impianto freddo'],tool:['mano'],hs:'vessel',exp:(u,L)=>`Deve stare tra 1,5 e 2 bar · Athemis legge ${NF(L.pw,2)} bar`,q:'La pressione è sopra 1 bar?',y:'b',n:'=fill'}),
+     b:T({t:'Apri e pulisci il filtro a Y',why:'Nei primi mesi raccoglie i residui dell\'impianto. Athemis ha visto salire il ΔT dell\'acqua giorno dopo giorno: segno di filtro che si sporca.',how:['Chiudi le valvole e apri il filtro sul ritorno','Lava la cartuccia e rimonta nel verso della freccia'],tool:['chiave'],hs:'water',exp:(u)=>`Il filtro a Y è da ordinare con codice ${partOf('yf',u.model).code} se danneggiato`,q:'Il filtro era sporco?',y:'=yf',n:'c'}),
+     c:T({t:'Sfiata l\'impianto',why:'Una bolla d\'aria nella pompa basta a fermare la portata.',how:['Sfiata dall\'unità esterna e dai punti alti'],tool:['chiave'],hs:'pump',exp:(u)=>`Dopo lo sfiato la portata deve superare ${NF(MODELS[u.model].qr[0],2)} l/min`,q:'Dopo lo sfiato la portata è tornata?',y:'=air',n:'d'}),
+     d:T({t:'Controlla che la pompa giri',why:'Se la pompa non gira, l\'acqua resta ferma. Si controlla come su un circolatore da caldaia.',how:['Ascolta o tocca il corpo pompa: deve vibrare','Controlla il fusibile della pompa sulla PCB'],tool:['occhi','tester'],hs:'pump',exp:()=>`Pompa alla velocità massima, nessun fusibile interrotto`,q:'La pompa gira?',y:'e',n:'=pump'}),
+     e:T({t:'Controlla valvole e circuito',why:'Una valvola chiusa o un circuito molto lungo possono togliere portata anche con la pompa sana.',how:['Verifica valvole di intercettazione e di non ritorno','Controlla che il circuito non sia troppo resistente per la pompa interna'],tool:['occhi'],hs:'water',exp:()=>`Tutte le valvole aperte`,q:'Hai trovato una valvola chiusa o un ostacolo?',y:'=valves',n:'=fs'})}},
+ HYD:{start:'a',plain:'È identico alla caldaia: la pressione del circuito d\'acqua cala per una perdita, un vaso scarico o aria uscita dopo il riempimento.',dont:'Non rabboccare e andare via: se la pressione cala ancora c\'è una perdita da trovare.',
+  n:{a:T({t:'Conferma la pressione sul manometro',why:'Prima di tutto verifica che il valore letto sia vero.',how:['Leggi il manometro dell\'impianto'],tool:['mano'],hs:'vessel',exp:(u,L)=>`Athemis legge ${NF(L.pw,2)} bar · minimo 1 bar`,q:'Il manometro conferma meno di 1 bar?',y:'b',n:'=conn'}),
+     b:T({t:'Guarda la valvola di sicurezza',why:'Se scarica, perdi acqua a ogni ciclo di riscaldamento.',how:['Controlla lo scarico della valvola da 3 bar'],tool:['occhi'],hs:'water',exp:()=>`Nessuna goccia allo scarico`,q:'La valvola gocciola?',y:'=psv',n:'c'}),
+     c:T({t:'Misura la precarica del vaso',why:'Un vaso scarico fa salire e scendere la pressione e apre la valvola di sicurezza.',how:['Togli pressione al lato acqua dell\'unità','Misura la precarica alla valvolina del vaso'],tool:['mano'],hs:'vessel',exp:()=>`Precarica 1,5 bar (da verificare ogni 2 anni)`,q:'La precarica è sotto 1,5 bar?',y:'=vessel',n:'=wleak'})}},
+ TS:{start:'a',plain:'È una sonda NTC come quelle della caldaia: si controlla con il tester confrontando la resistenza con la tabella.',dont:'Non sostituire la scheda per un errore sonda: quasi sempre è il connettore o la sonda.',
+  n:{a:T({t:'Controlla il connettore della sonda',why:'Un connettore allentato dà lo stesso errore di una sonda rotta.',how:['Togli tensione, controlla e ricollega CN34 sulla PCB'],tool:['occhi'],hs:'pcb',exp:()=>`Connettore inserito a fondo, contatti puliti`,q:'Era allentato o umido?',y:'=conn',n:'b'}),
+     b:T({t:'Misura la resistenza della sonda',why:'Ogni temperatura ha la sua resistenza: se il valore è lontano dalla tabella la sonda è guasta.',how:['Stacca la sonda e misura con il tester'],tool:['tester','term'],hs:'t3',exp:(u,L)=>`Con aria a ${NF(L.te,0)} °C la sonda deve leggere circa ${NF(ntc(L.te),1)} kΩ (10 kΩ a 25 °C)`,q:'Il valore è molto diverso o il circuito è aperto?',y:'=t3',n:'=conn'})}},
+ COM:{start:'a',plain:'Unità esterna e interna si parlano su un cavo a 3 fili, come un cronotermostato con bus. I disturbi dai cavi di potenza rovinano il segnale.',dont:'Non posare il cavo BUS nella stessa canalina dei cavi di potenza.',
+  n:{a:T({t:'Guarda la qualità del segnale',why:'Il manuale dà una soglia precisa: sotto il 75% la comunicazione è troppo disturbata.',how:['Leggi HM024 su Athemis'],tool:['app'],hs:'pcb',exp:(u,L)=>`HM024 = ${NF(L.hm024,0)}% · minimo 75%`,q:'È sotto il 75%?',y:'b',n:'=restart'}),
+     b:T({t:'Controlla il cavo BUS',why:'Serve un cavo schermato, lontano dalle linee a 230/400 V.',how:['Segui il percorso del cavo tra le due unità'],tool:['occhi'],hs:'pcb',exp:()=>`Cavo schermato 3 × 0,75 mm², separato dalla potenza`,q:'Il cavo è adatto e posato bene?',y:'c',n:'=cable'}),
+     c:T({t:'Serra i morsetti',why:'Un morsetto allentato si comporta come un disturbo intermittente.',how:['Controlla X/HA, Y/HB ed E su CN30'],tool:['chiave'],hs:'pcb',exp:()=>`Morsetti serrati, schermo collegato`,q:'Erano allentati?',y:'=term',n:'=restart'})}},
+ DEF:{start:'a',plain:'D\'inverno la batteria all\'esterno si copre di brina e la macchina la scioglie da sola (sbrinamento). Se gli sbrinamenti diventano lunghi o frequenti, qualcosa ostacola lo scambio.',dont:'Non rompere il ghiaccio sulle alette con attrezzi: si piegano e la batteria perde resa.',
+  n:{a:T({t:'Controlla lo scarico della condensa',why:'Se l\'acqua di sbrinamento non scarica, gela sotto l\'unità.',how:['Controlla foro, tubo di scarico e ghiaia'],tool:['occhi'],hs:'coil',exp:()=>`Scarico libero, nessun ghiaccio alla base`,q:'È ostruito o ghiacciato?',y:'=drain',n:'b'}),
+     b:T({t:'Guarda la batteria sorgente alettata',why:'Una batteria sporca brina prima e si sbrina peggio.',how:['Controlla le alette sul retro'],tool:['occhi'],hs:'coil',exp:()=>`Alette pulite`,q:'È sporca?',y:'=coil',n:'c'}),
+     c:T({t:'Misura la sonda T3',why:'La sonda T3 decide quando sbrinare: se legge male, sbrina male.',how:['Stacca la sonda e misura la resistenza'],tool:['tester'],hs:'t3',exp:(u,L)=>`A ${NF(L.te,0)} °C circa ${NF(ntc(L.te),1)} kΩ`,q:'Il valore è lontano dalla tabella?',y:'=t3',n:'=coil'})}},
+ COP:{start:'a',plain:'È come una caldaia a condensazione che lavora con mandata troppo alta: funziona, ma consuma di più. La pompa di calore rende meglio con acqua più fredda.',dont:'Non alzare la curva «per sicurezza»: ogni grado in più di mandata costa rendimento.',
+  n:{a:T({t:'Confronta la curva con l\'impianto',why:'Un pavimento radiante non ha bisogno di acqua a 45 °C.',how:['Guarda il set di mandata su Athemis'],tool:['app'],hs:'pcb',exp:(u,L)=>`Impianto ${u.plant.toLowerCase()} · set attuale ${NF(L.tset,1)} °C`,q:'Il set è più alto del necessario?',y:'=curve',n:'b'}),
+     b:T({t:'Guarda la batteria sorgente alettata',why:'Una batteria sporca fa lavorare il compressore di più per lo stesso calore.',how:['Controlla le alette sul retro'],tool:['occhi'],hs:'coil',exp:()=>`Alette pulite`,q:'È sporca?',y:'=coil',n:'c'}),
+     c:T({t:'Controlla il ΔT dell\'acqua',why:'Con portata bassa la macchina lavora a temperature più alte del necessario.',how:['Leggi mandata e ritorno su Athemis'],tool:['app'],hs:'water',exp:(u,L)=>`ΔT attuale ${NF(L.dT,1)} K · ideale circa 5 K`,q:'Il ΔT è sopra 7 K?',y:'=yf',n:'=leak'})}},
+ /* percorsi che partono dal sintomo raccontato dal cliente */
+ COLD:{start:'a',plain:'Il cliente dice che la casa non scalda o l\'acqua calda è tiepida. Partiamo da cosa vede Athemis.',dont:'Non alzare subito il set: prima capisci perché la macchina non ci arriva.',
+  n:{a:T({t:'C\'è un errore sul Confida 10?',why:'Se c\'è un codice, il percorso giusto è quello dell\'allarme.',how:['Guarda la scheda Stato o il display del Confida 10'],tool:['app'],hs:'pcb',exp:(u)=>u.alarm?`Errore attivo: ${KB[u.alarm].code}`:'Nessun errore attivo',q:'C\'è un errore attivo?',y:'@alarm',n:'b'}),
+     b:T({t:'La mandata raggiunge il set?',why:'Se la macchina arriva al set ma la casa è fredda, il problema è nella distribuzione.',how:['Confronta mandata e set su Athemis'],tool:['app'],hs:'water',exp:(u,L)=>`Mandata ${NF(L.tw,1)} °C · set ${NF(L.tset,1)} °C`,q:'La mandata è più bassa del set di oltre 3 K?',y:'c',n:'=valves'}),
+     c:T({t:'Controlla portata e filtro',why:'Con poca portata la macchina modula e non scalda abbastanza.',how:['Leggi AM056 e pulisci il filtro a Y'],tool:['app','chiave'],hs:'water',exp:(u,L)=>`Portata ${NF(L.flow,1)} l/min · nominale ${NF(MODELS[u.model].q,1)}`,q:'La portata è sotto il minimo?',y:'=yf',n:'=curve'})}},
+ WET:{start:'a',plain:'Acqua sotto l\'unità esterna: spesso è normale.',dont:'Non sigillare lo scarico condensa.',
+  n:{a:T({t:'Quando compare l\'acqua?',why:'Dopo ogni sbrinamento esce acqua pulita dalla base: è normale.',how:['Guarda su Athemis se c\'è stato uno sbrinamento (HM009)'],tool:['app'],hs:'coil',exp:()=>`Ultimo sbrinamento 25 minuti fa`,q:'Compare dopo gli sbrinamenti ed è acqua pulita?',y:'=condensa',n:'b'}),
+     b:T({t:'Controlla valvola di sicurezza e raccordi',why:'Se gocciola sempre, può essere la valvola da 3 bar o un raccordo.',how:['Guarda scarico valvola e attacchi idraulici'],tool:['occhi'],hs:'water',exp:()=>`Nessuna goccia`,q:'Gocciola la valvola di sicurezza?',y:'=psv',n:'=wleak'})}},
+ NOISE:{start:'a',plain:'Rumori e vibrazioni vengono quasi sempre dall\'installazione, raramente dalla macchina.',dont:'Non stringere i tubi frigoriferi per fermare una vibrazione.',
+  n:{a:T({t:'Guarda la ventola',why:'Una pala che tocca o un oggetto nella griglia fanno rumore a ogni giro.',how:['Togli tensione e gira la pala a mano'],tool:['occhi'],hs:'fan',exp:()=>`Pala libera, griglia integra`,q:'La pala tocca o c\'è qualcosa?',y:'=ice',n:'b'}),
+     b:T({t:'Controlla supporti e tubazioni',why:'Antivibranti schiacciati o tubi a contatto col muro trasmettono il rumore in casa.',how:['Controlla piedini, staffe, tubazioni'],tool:['occhi','chiave'],hs:'comp',exp:()=>`Unità in bolla, tubi liberi`,q:'Hai trovato un appoggio o un supporto da sistemare?',y:'=mount',n:'=fanm'})}}
+};
+const SYMPT=[['COLD','La casa non scalda','o l\'acqua calda è tiepida','<path d="M12 14.5V5a2 2 0 1 0-4 0v9.5a4 4 0 1 0 4 0Z"/>'],['DEF','Ghiaccio sull\'unità','o sbrinamenti continui','<path d="M12 2v20M4 6l16 12M20 6 4 18"/>'],['WET','Acqua sotto l\'unità','o gocciolamenti','<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11Z"/>'],['HYD','La pressione cala','bisogna rabboccare spesso','<circle cx="12" cy="12" r="9"/><path d="m12 12-4 3"/>'],['NOISE','Rumore o vibrazioni','in casa o all\'esterno','<path d="M3 12h3l3-7 4 14 3-7h5"/>'],['COP','Consumi troppo alti','bolletta più alta del previsto','<path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/>']];
+
+/* lettura principale da mostrare con la barra, per ogni allarme */
+function keyRead(u,L){
+  const m=MODELS[u.model],k=u.alarm;
+  const g=(lab,code,val,unit,d,lo,hi,okLo,okHi,note)=>({lab,code,val,unit,d,lo,hi,okLo,okHi,note});
+  if(k==='HP')return g('Alta pressione a macchina ferma','H-SEN',L.hp,'bar',1,0,20,psat(L.te)-1,psat(L.te)+1,'Fascia verde: saturazione del R290 alla temperatura dell\'aria');
+  if(k==='FLW')return g('Portata acqua','AM056',L.flow,'l/min',1,0,m.qr[1],m.qr[0],m.qr[1],`Intervallo del manuale ${NF(m.qr[0],2)}–${NF(m.qr[1],2)} l/min · flussostato ${m.fs} ± 1`);
+  if(k==='LP')return g('Bassa pressione','L-SEN',L.lp,'bar',1,0,10,psat(L.te-8),psat(L.te-3),'Fascia verde: evaporazione 3–8 K sotto l\'aria esterna');
+  if(k==='LPR')return g('Bassa pressione a fine ciclo','L-SEN',L.lp,'bar',1,0,8,psat(-2),psat(6),'In raffreddamento con acqua a 7–12 °C il gas evapora tra −2 e 6 °C');
+  if(k==='LIQ')return g('Surriscaldamento in aspirazione','Th − L-SEN',L.sh,'K',1,0,15,4,8,'Sotto 2 K arriva liquido al compressore');
+  if(k==='HYD')return g('Pressione impianto','Pw',L.pw,'bar',2,0,3.5,1.5,2,'Riempimento 1,5–2 bar · valvola di sicurezza 3 bar');
+  if(k==='COM')return g('Qualità comunicazione','HM024',L.hm024,'%',0,0,100,75,100,'Il manuale indica il minimo al 75%');
+  if(k==='COP')return g('COP misurato','AC008 / AC005',L.cop,'',2,0,6,L.cexp*.9,L.cexp*1.1,`Fascia verde: COP del bollettino ${NF(L.cexp,2)} ± 10%`);
+  if(k==='DEF')return g('Durata media sbrinamenti','HM009',11,'min',0,0,15,2,6,'Abituale per questa unità: circa 5 minuti');
+  if(k==='INV')return g('Tensione minima ultime 48 h','',196,'V',0,180,260,207,253,'230 V ± 10%');
+  if(k==='TS')return g('Sonda T3','T3',null,'°C',1,-20,40,-20,40,'Lettura fuori scala');
+  if(k==='FAN')return g('Ventilatore','',0,'%',0,0,100,30,100,'Comando presente, motore fermo');
+  return null;
+}
+function gaugeHTML(r){
+  if(!r)return'';const pc=v=>clamp((v-r.lo)/(r.hi-r.lo)*100,0,100);const bad=r.val==null||r.val<r.okLo||r.val>r.okHi;
+  return `<div class="kr"><div class="kr-h"><span class="label">${esc(r.lab)} ${r.code?`<small class="sub">${r.code}</small>`:''}</span><span class="kr-v num" style="color:${bad?'var(--crit)':'var(--ok)'}">${r.val==null?'ERR':NF(r.val,r.d)+' '+r.unit}</span></div>
+   <div class="kr-bar"><i style="left:${pc(r.okLo)}%;width:${pc(r.okHi)-pc(r.okLo)}%"></i>${r.val==null?'':`<b style="left:${pc(r.val)}%"></b>`}</div><span class="sub">${esc(r.note)}</span></div>`;
+}
+function tiles(u,L){
+  const m=MODELS[u.model];const t=(l,v,ok,c)=>`<div class="tl"><span class="sub">${l}</span><b class="num" style="color:${ok?'var(--fg)':'var(--warn)'}">${v}</b><span class="tk" style="color:${ok?'var(--ok)':'var(--warn)'}">${ok?'✓ nella norma':'! da guardare'}</span></div>`;
+  return t('Pressione acqua',NF(L.pw,2)+' bar',L.pw>=1)+t('Portata AM056',NF(L.flow,1)+' l/min',L.flow>=m.qr[0])+t('Mandata / set',NF(L.tw,1)+' / '+NF(L.tset,0)+' °C',Math.abs(L.tw-L.tset)<3||!L.run)+t('Comunicazione HM024',NF(L.hm024,0)+'%',L.hm024>=75);
+}
+/* stato del percorso per unità */
+const DG={};
+const dgState=(u)=>DG[u.id]||(DG[u.id]={tree:u.alarm&&TREES[u.alarm]?u.alarm:null,cur:null,path:[],res:null});
+function startTree(u,key){if(FL[u.id])FL[u.id].id=null;const s=dgState(u);const tr=TREES[key];s.tree=key;s.cur=tr.start;s.path=[];s.res=null;}
+function answer(u,yes){
+  const s=dgState(u),tr=TREES[s.tree],n=tr.n[s.cur];const to=yes?n.y:n.n;s.path.push({k:s.cur,yes});
+  if(to==='@alarm'){if(u.alarm&&TREES[u.alarm]){startTree(u,u.alarm);}else s.res='restart';return;}
+  if(to.startsWith('='))s.res=to.slice(1);else s.cur=to;
+}
+function back(u){const s=dgState(u);if(s.res){s.res=null;return;}const p=s.path.pop();if(p)s.cur=p.k;}
+function photoHTML(hs){const[img,x,y]=HS[hs];const W=img===1?706:636,H=img===1?440:661;
+  return `<figure class="ph"><div class="photo"><img src="${IMG['int'+img]}" alt="Interno dell'unità Confida MB"><span class="hot" style="left:${x/W*100}%;top:${y/H*100}%"></span></div><figcaption class="sub">${esc(HSN[hs])}</figcaption></figure>`;}
+
+const HS2C={hp:'hpsw',fan:'fan',pump:'pump',vessel:'vessel',comp:'comp',phx:'phx',water:'yf',coil:'coil',t3:'t3',inv:'comp',pcb:null};
+const HS2P={hp:'hpsw',fan:'fan',pump:'pump',vessel:'vessel',comp:'comp',phx:'phx',water:'yf',coil:'coil',t3:'t3',inv:'inv',pcb:'pcb'};
+function sideHTML(u,L,s,cc,px,hs){
+  const view=s.view||'circ';const pk=[].concat(px||[]).filter(Boolean);const ids=pk.map(k=>partOf(k,u.model).id).filter(Boolean);
+  const ccl=[].concat(cc||[]).filter(Boolean);
+  const tabs=[['circ','Circuito'],['foto','Foto'],['expl','Esploso ricambi']];
+  let body='';
+  if(view==='circ')body=`${FRIGO.includes(s.tree)?`<div class="circ2"><div class="cbox"><h4>Il circuito di questa Confida</h4>`:'<div class="sidec">'}${synoptic(u,L,ccl)}${FRIGO.includes(s.tree)?`</div><div class="cbox"><h4>Guida base · come funziona un circuito frigo</h4>${baseCircuit(u,L,ccl)}</div></div>`:'</div>'}<span class="sub">${ccl.length?'In blu: dove intervenire · '+ccl.map(c=>`(${CNUM[c]||'—'}) ${esc(CNAME[c]||'Filtro a Y, fuori dall\'unità')}`).join(' · '):'Schema del circuito'}</span>`;
+  if(view==='foto')body=photoHTML(hs);
+  if(view==='expl')body=explodedHTML(u,ids,false)+`<span class="sub">${pk.length?pk.map(k=>{const p=partOf(k,u.model);return `${p.id?'Pos. '+p.id+' · ':''}${esc(p.n)} · cod. ${p.code}`;}).join('<br>'):'Nessun ricambio per questo passo'}</span>`;
+  return `<div class="seg sidet">${tabs.map(([k,l])=>`<button data-dgview="${u.id}|${k}" aria-pressed="${view===k}">${l}</button>`).join('')}</div>${body}`;
+}
+function diag(u){
+  const L=live(u),s=dgState(u),k=u.alarm?KB[u.alarm]:null;
+  if(!s.tree&&u.alarm&&TREES[u.alarm])s.tree=u.alarm;
+  if(s.tree&&!s.cur&&!s.res)s.cur=TREES[s.tree].start;
+  let hero='';
+  if(k){const mins=Math.round((Date.now()-u.since)/6e4);
+    hero=`<section class="hero card">
+     <div class="hero-l">
+      <div class="hero-top"><span class="pulse-chip"><span class="dot"></span>ALLARME ATTIVO</span><span class="sub">Confida ${u.model} · ${esc(u.city)} · rilevato alle ${new Date(u.since).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})} · ${mins<60?mins+' min':hrs(mins/60)} fa</span></div>
+      <h2 class="hero-t">${esc(k.t)}</h2>
+      <div class="uchips"><span class="sevpill ${k.sev}">${k.sev==='crit'?'Severità alta':k.sev==='warn'?'Severità media':'Avviso'}</span><span class="chip idle">Confida 10 · ${k.code}</span>${k.odu!=='—'?`<span class="chip idle">Unità esterna · ${k.odu}</span>`:''}<span class="chip gas">R290 · ${NF(MODELS[u.model].chg,2)} kg</span></div>
+      ${gaugeHTML(keyRead(u,L))}
+      <div class="dx"><span class="label" style="color:var(--accent)">Diagnosi probabile di Athemis</span><p>${insight(u,L)}</p></div>
+      ${(TREES[u.alarm]||ALPLAIN[u.alarm])?`<div class="plain"><span class="label">In parole semplici</span><p>${esc(TREES[u.alarm]?TREES[u.alarm].plain:ALPLAIN[u.alarm])}</p></div>`:''}
+      ${(TREES[u.alarm]||ALDONT[u.alarm])?`<div class="dont"><b>Da non fare</b> ${esc(TREES[u.alarm]?TREES[u.alarm].dont:ALDONT[u.alarm])}</div>`:''}
+      ${FLOWREC[u.alarm]?`<button class="btn primary" style="align-self:flex-start" data-flstart="${u.id}|${FLOWREC[u.alarm]}">Diagnosi con le misure · ${esc(FLOWS[FLOWREC[u.alarm]].t)} →</button>`:''}
+     </div>
+     <div class="hero-r"><div class="tiles">${tiles(u,L)}</div>${bagHTML(u,s)}</div>
+    </section>`;}
+  else hero=`<section class="card panel"><span class="label">Nessun allarme attivo</span><p style="margin:0;font-size:15px;color:var(--soft)">Se il cliente ha chiamato per un problema, scegli qui sotto cosa ti ha raccontato: Athemis ti guida passo per passo con le letture di questa unità.</p></section>`;
+  const fs=flState(u);if(u.alarm&&FLOWREC[u.alarm]&&fs.auto!==u.alarm){fs.auto=u.alarm;flStart(u,FLOWREC[u.alarm]);}
+  return hero+(fs.id?flowHTML(u,L):s.tree?wizardHTML(u,L,s):'')+flowList(u)+symptomHTML(u,s)+safetyHTML();
+}
+function bagHTML(u,s){
+  const keys=new Set();const tr=s.tree&&TREES[s.tree];
+  if(s.res)(RES[s.res].parts||[]).forEach(x=>keys.add(x));
+  else if(u.alarm)KB[u.alarm].causes.slice(0,2).forEach(c=>c.parts.forEach(x=>keys.add(x)));
+  const tools=new Set();if(tr)Object.values(tr.n).forEach(n=>n.tool.forEach(t=>tools.add(t)));tools.delete('app');
+  const bag=BAG[u.id]||(BAG[u.id]={});
+  return `<div class="bagbox"><span class="label">Prima di partire · sul furgone</span>
+   ${[...keys].map(x=>{const p=partOf(x,u.model);return `<label class="bi"><input type="checkbox" data-bag="${u.id}|${x}" ${bag[x]?'checked':''}><span><b>${esc(p.n)}</b><small class="num"> rif. ${p.code}</small>${p.note?`<small class="sub"><br>${esc(p.note)}</small>`:''}</span></label>`;}).join('')||'<span class="sub">Nessun ricambio previsto finora.</span>'}
+   <div class="toolrow">${[...tools].map(t=>`<span class="tool">${ico(TOOLS[t][1],14)}${TOOLS[t][0]}</span>`).join('')}</div></div>`;
+}
+function wizardHTML(u,L,s){
+  const tr=TREES[s.tree],keys=Object.keys(tr.n);
+  const trail=s.path.map((p,i)=>`<span class="tr ${p.yes?'y':'n'}">${i+1}. ${esc(tr.n[p.k].t)} <b>${p.yes?'Sì':'No'}</b></span>`).join('');
+  const title=SYMPT.find(x=>x[0]===s.tree&&!(u.alarm===s.tree));
+  const head=`<div class="wz-h"><div><span class="label" style="color:var(--accent)">Procedura guidata${title?' · dal sintomo «'+esc(title[1])+'»':''}</span><h3>${s.res?'Ecco cosa hai trovato':'Passo '+(s.path.length+1)+' · '+esc(tr.n[s.cur].t)}</h3></div><div class="dots">${keys.map((x,i)=>`<i class="${i<s.path.length?'d':''}${!s.res&&i===s.path.length?' c':''}"></i>`).join('')}<i class="end${s.res?' c':''}"></i></div></div>${trail?`<div class="trail">${trail}</div>`:''}`;
+  if(s.res){const r=RES[s.res];
+    return `<section class="card wz res">${head}<div class="wz-b${(s.view||'circ')==='circ'&&FRIGO.includes(s.tree)?' stk':''}"><div class="wz-main">
+     <div class="found"><span class="label">Causa individuata</span><h2>${esc(r.t)}</h2><div class="uchips">${r.remote?'<span class="chip ok">Risolvibile da remoto</span>':''}${r.fgas?'<span class="chip gas">Serve abilitazione R290</span>':''}${r.time&&r.time!=='—'?`<span class="chip idle">Tempo stimato ${r.time}</span>`:''}</div></div>
+     <span class="label">Cosa fare</span><ol class="fixl">${r.fix.map(f=>`<li>${esc(f)}</li>`).join('')}</ol>
+     ${(r.parts||[]).map(x=>{const p=partOf(x,u.model);return `<div class="partc"><span class="label">Ricambio${p.id?' · posizione '+p.id+' nell\'esploso':''}</span><b>${esc(p.n)}</b><span class="num">Codice ${p.code} · Confida ${u.model}</span>${p.note?`<span class="sub">${esc(p.note)}</span>`:''}</div>`;}).join('')}
+     <div class="wz-btns">${u.alarm?`<button class="btn primary" data-dgclose="${u.id}">Chiudi l'intervento con questa causa</button>`:''}${r.remote?`<button class="btn o" data-ut="tele">Vai al telecontrollo</button>`:''}<button class="btn" data-dgback="${u.id}">← Indietro</button><button class="btn" data-dgreset="${u.id}">Ricomincia</button></div>
+     ${u.alarm?`<label class="fld"><span>Note per la casa madre (facoltative)</span><textarea id="c-note" rows="2" placeholder="Cosa hai trovato e cosa hai sostituito"></textarea></label>`:''}
+    </div><div class="wz-side">${(()=>{const ln=TREES[s.tree].n[s.path[s.path.length-1]?.k||tr.start];return sideHTML(u,L,s,ln.cc||HS2C[ln.hs],(r.parts&&r.parts.length)?r.parts:(ln.px||HS2P[ln.hs]),ln.hs);})()}</div></div></section>`;}
+  const n=tr.n[s.cur];
+  return `<section class="card wz">${head}<div class="wz-b${(s.view||'circ')==='circ'&&FRIGO.includes(s.tree)?' stk':''}"><div class="wz-main">
+    <p class="why"><b>Perché:</b> ${esc(n.why)}</p>
+    <span class="label">Come si fa</span><ul class="howl">${n.how.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>
+    <div class="toolrow">${n.tool.map(t=>`<span class="tool">${ico(TOOLS[t][1],14)}${TOOLS[t][0]}</span>`).join('')}</div>
+    <div class="expect"><span class="label">Cosa devi trovare</span><b>${n.exp(u,L)}</b></div>
+    <div class="q"><span>${esc(n.q)}</span><div class="qa"><button class="ans y" data-dgans="${u.id}|1">Sì</button><button class="ans n" data-dgans="${u.id}|0">No</button></div></div>
+    ${s.path.length?`<button class="back" data-dgback="${u.id}">← Torna al passo precedente</button>`:''}
+   </div><div class="wz-side">${sideHTML(u,L,s,n.cc||HS2C[n.hs],n.px||HS2P[n.hs],n.hs)}</div></div></section>`;
+}
+function symptomHTML(u,s){
+  return `<section class="card panel"><div class="sechead"><span class="label">${u.alarm?'Oppure parti da quello che racconta il cliente':'Cosa racconta il cliente?'}</span><span class="sub">Ogni scelta apre un percorso con le letture di questa unità</span></div>
+   <div class="symg">${SYMPT.map(([key,a,b,p])=>`<button class="symb${s.tree===key&&u.alarm!==key?' sel':''}" data-dgsym="${u.id}|${key}"><span class="si">${ico(p,20)}</span><span><b>${a}</b><small>${b}</small></span></button>`).join('')}
+   ${u.alarm&&TREES[u.alarm]?`<button class="symb${s.tree===u.alarm?' sel':''}" data-dgsym="${u.id}|${u.alarm}"><span class="si" style="color:var(--crit)">${ico('<path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4l2-2Z"/>',20)}</span><span><b>Allarme ${KB[u.alarm].code}</b><small>torna al percorso dell'allarme</small></span></button>`:''}</div></section>`;
+}
+function safetyHTML(){
+  return `<details class="card saf"><summary><span class="chip gas">R290</span> Sicurezza con il propano e piccolo glossario per chi arriva dalle caldaie</summary><div class="saf-b">
+   <div><span class="label" style="color:var(--gas)">Prima di lavorare</span><ul class="howl"><li>Il R290 è propano, altamente infiammabile: niente fiamme libere né scintille vicino all'unità.</li><li>Controlla l'area con un rilevatore di refrigerante prima e durante il lavoro.</li><li>Per aprire il circuito frigorifero serve un tecnico abilitato: prima di brasare si recupera tutto il refrigerante e si spurga con azoto.</li><li>Sonde, pressostato, flussostato, pompa, vaso e parte idraulica non richiedono di aprire il circuito.</li></ul></div>
+   <div><span class="label">Glossario</span><dl class="gl"><dt>Batteria sorgente alettata</dt><dd>Lo scambiatore all'esterno: in riscaldamento prende il calore dall'aria.</dd><dt>Scambiatore a piastre</dt><dd>Qui il gas cede il calore all'acqua dell'impianto, come lo scambiatore della caldaia.</dd><dt>Saturazione</dt><dd>Per il propano ogni pressione corrisponde a una temperatura: è il modo di «leggere» il circuito.</dd><dt>H-SEN / L-SEN</dt><dd>Sensori di alta e bassa pressione del circuito.</dd><dt>Sbrinamento</dt><dd>In inverno la macchina scioglie la brina sulla batteria; dopo esce acqua dalla base.</dd><dt>EEV</dt><dd>Valvola di espansione elettronica: dosa il gas verso la batteria, come una valvola gas modulante.</dd></dl></div></div></details>`;
+}
+function diagClick(t){
+  if(flowClick(t))return true;
+  const vw=t.closest('[data-dgview]');if(vw){const[id,k]=vw.dataset.dgview.split('|');const u=FLEET.find(x=>x.id===id);dgState(u).view=k;renderUnit();return true;}
+  const a=t.closest('[data-dgans]');if(a){const[id,v]=a.dataset.dgans.split('|');answer(FLEET.find(x=>x.id===id),v==='1');renderUnit();document.querySelector('.wz')?.scrollIntoView({block:'start',behavior:'smooth'});return true;}
+  const b=t.closest('[data-dgback]');if(b){back(FLEET.find(x=>x.id===b.dataset.dgback));renderUnit();return true;}
+  const r=t.closest('[data-dgreset]');if(r){const u=FLEET.find(x=>x.id===r.dataset.dgreset);const s=dgState(u);startTree(u,s.tree);renderUnit();return true;}
+  const y=t.closest('[data-dgsym]');if(y){const[id,key]=y.dataset.dgsym.split('|');const u=FLEET.find(x=>x.id===id);startTree(u,key);renderUnit();document.querySelector('.wz')?.scrollIntoView({block:'start',behavior:'smooth'});return true;}
+  const c=t.closest('[data-dgclose]');if(c){const u=FLEET.find(x=>x.id===c.dataset.dgclose);const s=dgState(u);const r2=RES[s.res];const n=(document.getElementById('c-note')||{}).value||'';
+    closeAlarm(u,!!r2.remote,r2.t+(n.trim()?' · '+n.trim():''),(r2.parts||[]).map(x=>partOf(x,u.model).n));delete DG[u.id];utab='interventi';renderUnit();return true;}
+  return false;
+}
+
+/* ===== Guasti guidati con misure: il tecnico misura, Athemis calcola e indica la strada ===== */
+TOOLS.pinza=['Manometri con sonda a pinza','<path d="M4 20 10 9"/><path d="M14 20 10 9"/><circle cx="10" cy="7" r="3"/><path d="M17 4h4M19 2v4"/>'];
+Object.assign(RES,{
+ filtro:{t:'Filtro deidratatore intasato',fix:['Non è una macchina scarica e la valvola di espansione non è guasta: il filtro sul liquido trattiene il refrigerante e la valvola resta «a secco»','Recupera il refrigerante, sostituisci il filtro deidratatore, fai il vuoto e carica a peso come da targa','Dopo la riparazione controlla su Athemis: sottoraffreddamento 3–8 K, surriscaldamento 4–8 K, valvola di espansione aperta meno del 70%'],parts:['filt'],fgas:true,time:'3 h'},
+ leakc:{t:'Manca refrigerante: c\'è una perdita',fix:['Sottoraffreddamento quasi zero: nel circuito non c\'è abbastanza liquido','Cerca la perdita con il rilevatore R290: attacchi di servizio, brasature, valvola 4 vie, batteria','Ripara prima di ricaricare: poi recupero, vuoto e carica a peso come da targa'],parts:[],fgas:true,time:'4 h'},
+ eevblk:{t:'Valvola di espansione ostruita',fix:['Athemis la comanda tutta aperta ma passa poco liquido e il filtro è pulito: sporco o corpo valvola danneggiato','Sostituisci il corpo valvola e, insieme, il filtro deidratatore'],parts:['eev','filt'],fgas:true,time:'3 h'},
+ setacqua:{t:'Circuito frigo a posto: controlla le impostazioni lato acqua',fix:['Set di mandata in raffreddamento troppo basso (sotto 7 °C): correggilo dalla scheda Telecontrollo','Verifica la sonda Tw_out con un termometro a contatto','Controlla che non ci siano valvole di zona chiuse: con poca acqua il carico cala di colpo'],parts:[],remote:true,time:'30 min'},
+ overch:{t:'Troppo refrigerante o aria nel circuito',fix:['Sottoraffreddamento molto alto con lato acqua regolare: c\'è troppo gas o ci sono incondensabili','Recupera tutto il refrigerante, fai il vuoto spinto e ricarica a peso come da targa'],parts:[],fgas:true,time:'3 h'},
+ scaling:{t:'Scambiatore a piastre sporco lato acqua',fix:['Il gas condensa molto più caldo dell\'acqua che esce: calcare o fanghi frenano lo scambio','Fai il lavaggio chimico dello scambiatore a piastre con una pompa di lavaggio, poi pulisci la retina del filtro a Y','Valuta un defangatore magnetico sul ritorno'],parts:[],time:'2 h'},
+ hsencal:{t:'Sensore di alta pressione starato',fix:['La pressione dei manometri è diversa da quella letta da H-SEN: la macchina si ferma per una lettura sbagliata','Sostituisci il sensore H-SEN'],parts:['hsen'],time:'45 min'},
+ eevopen:{t:'Valvola di espansione che non chiude',fix:['Surriscaldamento quasi zero con valvola comandata quasi chiusa: la valvola trafila e manda liquido al compressore','Sostituisci il corpo valvola prima che il compressore si danneggi'],parts:['eev'],fgas:true,time:'3 h'},
+ thcal:{t:'Sonda di aspirazione Th starata',fix:['La sonda legge diverso dal tuo termometro: la valvola di espansione regola su un valore sbagliato','Sostituisci la sonda Th e fissala bene sul tubo, con pasta termica e isolante'],parts:['th'],time:'30 min'},
+ portata:{t:'Poca acqua nello scambiatore',fix:['Salto termico alto e portata bassa: l\'acqua non porta via il calore','Pulisci la retina del filtro a Y, sfiata l\'impianto e controlla le valvole di zona','Se serve, aumenta la velocità della pompa da Telecontrollo'],parts:[],time:'45 min'}});
+
+const FLOWS={
+ LPC:{t:'Bassa pressione a fine ciclo',m:'cool',sub:'Raffreddamento: parte, raffredda e quando l\'acqua è fredda va in blocco di bassa',al:['LPR'],tag:'Evita la diagnosi «macchina scarica / valvola guasta»',
+  S:ALS.LPR,
+  start:'a',n:{
+  a:{k:'info',t:'Guarda cosa ha registrato Athemis',why:'Il blocco arriva solo quando l\'acqua è già fredda: la macchina lavora bene quando ha tanto carico e va in crisi quando il carico cala. La portata dell\'acqua è regolare, quindi il problema è nel circuito frigo.',
+   ath:S=>[['Funzionamento','Raffreddamento'],['Acqua in → out',NF(S.twin,1)+' → '+NF(S.twout,1)+' °C'],['Portata',NF(S.flow,1)+' l/min · regolare'],['Bassa pressione','da '+NF(S.lp0,1)+' a '+NF(S.lp,1)+' bar in 25 min'],['Apertura valvola di espansione',NF(S.eev,0)+' %'],['Surriscaldamento',NF(S.sh,0)+' K']],hl:['evap','eev'],next:'b'},
+  b:{k:'meas',t:'Misura la temperatura del liquido in uscita dalla batteria',why:'In raffreddamento il gas condensa nella batteria sorgente alettata. Confrontando la temperatura del liquido con la temperatura di saturazione Athemis calcola il sottoraffreddamento: se è giusto, il refrigerante c\'è e la «macchina scarica» è esclusa.',
+   how:['Metti la sonda a pinza dei manometri sul tubo del liquido, subito dopo l\'uscita della batteria: punto 1 sullo schema','Isola la sonda con il nastro: deve leggere il tubo, non l\'aria','Leggi dopo 10 minuti di funzionamento stabile, con il compressore ancora in moto'],tool:['pinza'],pr:[['liq_out','Sonda sul liquido']],hl:['cond','liq'],
+   f:[{k:'tliq',l:'Temperatura del liquido',u:'°C',d:20}],
+   calc:(V,S)=>{const tc=tsat(S.hp),sc=tc-V.tliq;return{rows:[['Alta pressione (H-SEN)',NF(S.hp,1)+' bar'],['Temperatura di saturazione',NF(tc,1)+' °C'],['Sottoraffreddamento',NF(sc,1)+' K']],key:['SC',sc],
+    ...(sc<3?{ok:false,msg:'Sottoraffreddamento sotto 3 K: nella batteria non si forma abbastanza liquido. Manca refrigerante.',go:'=leakc'}:{ok:true,msg:`Sottoraffreddamento di ${NF(sc,1)} K: la carica c'è. Escludi la macchina scarica e concentrati su filtro e valvola di espansione.`,go:'c'})};}},
+  c:{k:'meas',t:'Misura la temperatura prima e dopo il filtro deidratatore',why:'Un filtro pulito non fa perdere temperatura. Se è intasato, dentro il filtro il liquido si espande come in una valvola socchiusa: la temperatura scende e alla valvola di espansione arriva meno liquido di quello che serve.',
+   how:['Sonda 1 sul tubo subito prima del filtro, sonda 2 subito dopo: punti 1 e 2 sullo schema','Se hai una sola sonda, misura prima un punto e poi l\'altro senza spegnere la macchina','Tocca anche il filtro: se è freddo o brinato all\'uscita, è un indizio forte'],tool:['pinza','term'],pr:[['filt_in','Prima del filtro'],['filt_out','Dopo il filtro']],hl:['filt'],
+   f:[{k:'tin',l:'Prima del filtro',u:'°C',d:20},{k:'tout',l:'Dopo il filtro',u:'°C',d:13}],
+   calc:(V)=>{const dt=V.tin-V.tout;return{rows:[['Differenza attraverso il filtro',NF(dt,1)+' K'],['Valore normale','meno di 2 K']],key:['ΔT filtro',dt],
+    ...(dt>2?{ok:false,msg:`Il filtro fa perdere ${NF(dt,1)} K: è parzialmente intasato e lamina il liquido prima della valvola.`,go:'d'}:{ok:true,msg:'Il filtro è pulito: il liquido arriva bene alla valvola di espansione.',go:'e'})};}},
+  d:{k:'meas',t:'Conferma con l\'apertura della valvola di espansione',why:'Se la valvola è comandata tutta aperta e il surriscaldamento resta alto, la valvola sta facendo il massimo: non è guasta, è sottoalimentata dal filtro.',
+   how:['I valori arrivano da Athemis: controlla solo che siano quelli della fine del ciclo, poco prima del blocco'],tool:['app'],pr:[],hl:['eev'],
+   f:[{k:'eev',l:'Apertura valvola',u:'%',d:96,a:'eev'},{k:'sh',l:'Surriscaldamento',u:'K',d:14,a:'sh'}],
+   calc:(V)=>V.eev>=85&&V.sh>8?{ok:true,rows:[['Apertura valvola',NF(V.eev,0)+' %'],['Surriscaldamento',NF(V.sh,1)+' K']],msg:'Valvola tutta aperta e surriscaldamento alto: la valvola funziona ma riceve poco liquido. La causa è il filtro.',go:'=filtro'}
+    :V.eev<60&&V.sh>8?{ok:false,rows:[['Apertura valvola',NF(V.eev,0)+' %'],['Surriscaldamento',NF(V.sh,1)+' K']],msg:'La valvola resta chiusa anche se il surriscaldamento è alto: il comando non arriva. Oltre al filtro, controlla il comando della valvola.',go:'=eevdrv'}
+    :{ok:true,rows:[['Apertura valvola',NF(V.eev,0)+' %'],['Surriscaldamento',NF(V.sh,1)+' K']],msg:'Il filtro intasato è la causa più probabile.',go:'=filtro'}},
+  e:{k:'meas',t:'Controlla l\'apertura della valvola di espansione',why:'Filtro e carica sono a posto: resta da capire se la valvola si apre quando serve.',how:['I valori arrivano da Athemis, poco prima del blocco'],tool:['app'],pr:[],hl:['eev'],
+   f:[{k:'eev',l:'Apertura valvola',u:'%',d:96,a:'eev'},{k:'sh',l:'Surriscaldamento',u:'K',d:14,a:'sh'}],
+   calc:(V)=>V.sh>8&&V.eev>=85?{ok:false,rows:[['Apertura valvola',NF(V.eev,0)+' %'],['Surriscaldamento',NF(V.sh,1)+' K']],msg:'Comandata tutta aperta ma passa poco: la valvola è ostruita.',go:'=eevblk'}
+    :V.sh>8?{ok:false,rows:[['Apertura valvola',NF(V.eev,0)+' %'],['Surriscaldamento',NF(V.sh,1)+' K']],msg:'La valvola non apre anche se servirebbe: problema di comando.',go:'=eevdrv'}
+    :{ok:true,rows:[['Apertura valvola',NF(V.eev,0)+' %'],['Surriscaldamento',NF(V.sh,1)+' K']],msg:'Circuito frigo regolare: la bassa pressione arriva perché l\'acqua viene raffreddata troppo.',go:'=setacqua'}}}},
+ HPH:{t:'Alta pressione in riscaldamento',m:'heat',sub:'Riscaldamento: dopo qualche minuto va in blocco di alta (P1)',al:['HP'],tag:'Distingue acqua, sensore, carica e scambiatore incrostato',
+  S:{hp:psat(61),lp:psat(-2),tair:6,twin:47.2,twout:52.1,flow:16.9,eev:38,sh:6,th:4,tp:92,hz:66,rpm:500},
+  start:'a',n:{
+  a:{k:'meas',t:'Controlla il lato acqua',why:'Come in caldaia: se l\'acqua passa poco, il calore resta nello scambiatore e la pressione sale. Il salto termico tra mandata e ritorno lo dice subito.',how:['I valori arrivano da Athemis: confrontali con il termometro sui tubi se hai dubbi'],tool:['app'],pr:[],hl:['cond'],
+   f:[{k:'twin',l:'Ritorno acqua',u:'°C',d:47.2,a:'twin'},{k:'twout',l:'Mandata acqua',u:'°C',d:52.1,a:'twout'},{k:'flow',l:'Portata',u:'l/min',d:16.9,a:'flow'}],
+   calc:(V,S,u)=>{const dt=V.twout-V.twin,q=MODELS[u.model].q;const bad=dt>7||V.flow<q*.7;return{rows:[['Salto termico acqua',NF(dt,1)+' K'],['Portata',NF(V.flow,1)+' l/min (nominale '+NF(q,1)+')']],key:['ΔT acqua',dt],ok:!bad,
+    msg:bad?'Salto termico alto o portata bassa: l\'acqua non porta via il calore.':'Lato acqua regolare: il problema è nel circuito frigo o nel sensore.',go:bad?'=portata':'b'};}},
+  b:{k:'meas',t:'Confronta il manometro con il sensore di alta',why:'Prima di cercare il guasto controlla che la pressione letta dalla macchina sia vera. Il manometro misura la pressione relativa: Athemis aggiunge 1 bar per confrontarla con H-SEN.',
+   how:['Collega il manometro di alta all\'attacco di servizio: punto 1 sullo schema','Leggi con la macchina in funzione, poco prima del blocco'],tool:['mano'],pr:[['disc_srv','Manometro di alta']],hl:['disc'],
+   f:[{k:'pm',l:'Pressione sul manometro (relativa)',u:'bar',d:20.6}],
+   calc:(V,S)=>{const d=(V.pm+1)-S.hp;return{rows:[['Manometro + 1 bar',NF(V.pm+1,1)+' bar'],['H-SEN su Athemis',NF(S.hp,1)+' bar'],['Differenza',NF(d,1)+' bar']],key:['Δ manometro',d],ok:Math.abs(d)<=1,
+    msg:Math.abs(d)>1?'Il sensore di alta legge male: la pressione vera è diversa.':'Il sensore legge giusto: la pressione è davvero alta.',go:Math.abs(d)>1?'=hsencal':'c'};}},
+  c:{k:'meas',t:'Misura il liquido in uscita dallo scambiatore a piastre',why:'Il sottoraffreddamento dice quanto liquido c\'è nello scambiatore. Molto alto significa troppo gas o aria nel circuito.',
+   how:['Sonda a pinza sul tubo del liquido all\'uscita dello scambiatore a piastre: punto 1 sullo schema','Isola la sonda e leggi a funzionamento stabile'],tool:['pinza'],pr:[['liq_out','Sonda sul liquido']],hl:['liq'],
+   f:[{k:'tliq',l:'Temperatura del liquido',u:'°C',d:55}],
+   calc:(V,S)=>{const tc=tsat(S.hp),sc=tc-V.tliq;return{rows:[['Temperatura di saturazione',NF(tc,1)+' °C'],['Sottoraffreddamento',NF(sc,1)+' K']],key:['SC',sc],ok:sc<=12,
+    msg:sc>12?'Sottoraffreddamento troppo alto: c\'è troppo refrigerante o aria nel circuito.':`Sottoraffreddamento di ${NF(sc,1)} K: la carica è giusta.`,go:sc>12?'=overch':'d'};}},
+  d:{k:'meas',t:'Athemis confronta il gas con l\'acqua',why:'In uno scambiatore pulito il gas condensa pochi gradi sopra l\'acqua che esce. Se la differenza è grande, lo scambio è frenato dal calcare o dai fanghi.',how:['Nessuna misura: Athemis usa la mandata e la pressione di alta'],tool:['app'],pr:[],hl:['cond'],
+   f:[{k:'twout',l:'Mandata acqua',u:'°C',d:52.1,a:'twout'}],
+   calc:(V,S)=>{const ap=tsat(S.hp)-V.twout;return{rows:[['Condensazione',NF(tsat(S.hp),1)+' °C'],['Mandata acqua',NF(V.twout,1)+' °C'],['Differenza',NF(ap,1)+' K (normale 2–5 K)']],key:['Δ gas-acqua',ap],ok:ap<=6,
+    msg:ap>6?'Il gas condensa troppo sopra l\'acqua: lo scambiatore a piastre è incrostato lato acqua.':'Scambiatore regolare: con pressione vera, carica giusta e acqua regolare resta il pressostato.',go:ap>6?'=scaling':'=hpsw'};}}}},
+ RESA:{t:'Rende poco o non scalda abbastanza',m:'heat',sub:'Riscaldamento: COP basso, la casa fatica a scaldare',al:['COP'],tag:'Surriscaldamento e sottoraffreddamento insieme',
+  S:{hp:psat(45),lp:psat(-9),tair:5,twin:36,twout:40,flow:15.2,eev:94,sh:16,th:7,tp:96,hz:80,rpm:600},
+  start:'a',n:{
+  a:{k:'meas',t:'Misura la temperatura di aspirazione',why:'Il surriscaldamento dice se alla batteria arriva il gas giusto. Alto vuol dire batteria «affamata», quasi zero vuol dire troppo liquido.',
+   how:['Sonda a pinza sul tubo di aspirazione, a circa 15 cm dal compressore: punto 1 sullo schema','Isola la sonda con il nastro'],tool:['pinza'],pr:[['suc','Sonda in aspirazione']],hl:['suc'],
+   f:[{k:'tsuc',l:'Temperatura di aspirazione',u:'°C',d:7}],
+   calc:(V,S)=>{const te=tsat(S.lp),sh=V.tsuc-te;return{rows:[['Bassa pressione (L-SEN)',NF(S.lp,1)+' bar'],['Evaporazione',NF(te,1)+' °C'],['Surriscaldamento',NF(sh,1)+' K (normale 4–8 K)']],key:['SH',sh],
+    ...(sh>10?{ok:false,msg:'Surriscaldamento alto: alla batteria arriva poco refrigerante. Ora controlla se manca gas.',go:'b'}:sh<3?{ok:false,msg:'Surriscaldamento quasi zero: arriva liquido al compressore.',go:'=eevopen'}:{ok:true,msg:'Surriscaldamento regolare: il circuito è alimentato bene. Controlla lo scambio con l\'aria.',go:'d'})};}},
+  b:{k:'meas',t:'Misura il liquido in uscita dallo scambiatore a piastre',why:'Con surriscaldamento alto, il sottoraffreddamento separa i due casi: se è basso manca gas, se è giusto il gas c\'è ma resta bloccato prima della valvola.',
+   how:['Sonda a pinza sul tubo del liquido all\'uscita dello scambiatore a piastre: punto 1 sullo schema'],tool:['pinza'],pr:[['liq_out','Sonda sul liquido']],hl:['liq'],
+   f:[{k:'tliq',l:'Temperatura del liquido',u:'°C',d:39}],
+   calc:(V,S)=>{const sc=tsat(S.hp)-V.tliq;return{rows:[['Condensazione',NF(tsat(S.hp),1)+' °C'],['Sottoraffreddamento',NF(sc,1)+' K']],key:['SC',sc],ok:sc>=3,
+    msg:sc<3?'Surriscaldamento alto e sottoraffreddamento basso: manca refrigerante.':'La carica c\'è: il refrigerante si ferma prima della valvola. Controlla il filtro.',go:sc<3?'=leakc':'c'};}},
+  c:{k:'meas',t:'Misura prima e dopo il filtro deidratatore',why:'Se il filtro è intasato il liquido si raffredda passando dentro e la valvola resta a secco.',how:['Sonda 1 prima del filtro, sonda 2 dopo: punti 1 e 2 sullo schema'],tool:['pinza','term'],pr:[['filt_in','Prima del filtro'],['filt_out','Dopo il filtro']],hl:['filt'],
+   f:[{k:'tin',l:'Prima del filtro',u:'°C',d:39},{k:'tout',l:'Dopo il filtro',u:'°C',d:38.4}],
+   calc:(V)=>{const dt=V.tin-V.tout;return{rows:[['Differenza attraverso il filtro',NF(dt,1)+' K (normale sotto 2 K)']],key:['ΔT filtro',dt],ok:dt<=2,msg:dt>2?'Il filtro è intasato.':'Filtro pulito: la restrizione è nella valvola di espansione.',go:dt>2?'=filtro':'=eevblk'};}},
+  d:{k:'meas',t:'Athemis confronta l\'aria con l\'evaporazione',why:'Una batteria pulita fa evaporare il gas 6–10 gradi sotto l\'aria. Se la differenza è grande, l\'aria non passa: batteria sporca o ventilatore lento.',how:['Nessuna misura: Athemis usa la sonda aria T4 e la bassa pressione'],tool:['app'],pr:[],hl:['evap'],
+   f:[{k:'tair',l:'Aria esterna',u:'°C',d:5,a:'tair'}],
+   calc:(V,S)=>{const ap=V.tair-tsat(S.lp);return{rows:[['Evaporazione',NF(tsat(S.lp),1)+' °C'],['Differenza aria-gas',NF(ap,1)+' K (normale 6–10 K)']],key:['Δ aria-gas',ap],ok:ap<=12,msg:ap>12?'L\'aria passa male sulla batteria.':'Circuito regolare: la resa bassa arriva dall\'impostazione della curva.',go:ap>12?'=coil':'=curve'};}}}},
+ P4M:{t:'Temperatura di scarico alta',m:'heat',sub:'Riscaldamento: blocco P4 o scarico sopra 105 °C',al:['P4'],tag:'Separa sonda guasta da circuito «affamato»',
+  S:{hp:psat(50),lp:psat(-11),tair:3,twin:41,twout:45,flow:15.8,eev:97,sh:19,th:8,tp:112,hz:84,rpm:600},
+  start:'a',n:{
+  a:{k:'meas',t:'Misura la temperatura sul tubo di scarico',why:'Prima di tutto controlla che la temperatura sia vera: una sonda Tp starata ferma la macchina senza motivo.',how:['Termometro a contatto sul tubo di scarico, accanto alla sonda Tp: punto 1 sullo schema','Attenzione: il tubo scotta'],tool:['term'],pr:[['disc','Sul tubo di scarico']],hl:['disc'],
+   f:[{k:'tdm',l:'Temperatura misurata',u:'°C',d:109}],
+   calc:(V,S)=>{const d=S.tp-V.tdm;return{rows:[['Sonda Tp su Athemis',NF(S.tp,0)+' °C'],['Differenza',NF(d,1)+' K']],key:['Δ Tp',d],ok:Math.abs(d)<=8,msg:Math.abs(d)>8?'La sonda Tp legge male.':'La temperatura è vera: il compressore scalda troppo. Cerca il perché.',go:Math.abs(d)>8?'=tp':'b'};}},
+  b:{k:'meas',t:'Misura la temperatura di aspirazione',why:'Il compressore si raffredda con il gas che aspira. Se aspira poco gas e troppo caldo, lo scarico sale.',how:['Sonda a pinza sul tubo di aspirazione, vicino al compressore: punto 1'],tool:['pinza'],pr:[['suc','Sonda in aspirazione']],hl:['suc'],
+   f:[{k:'tsuc',l:'Temperatura di aspirazione',u:'°C',d:8}],
+   calc:(V,S)=>{const sh=V.tsuc-tsat(S.lp);return{rows:[['Evaporazione',NF(tsat(S.lp),1)+' °C'],['Surriscaldamento',NF(sh,1)+' K']],key:['SH',sh],ok:sh<=10,msg:sh>10?'Surriscaldamento alto: il compressore è «affamato».':'Surriscaldamento regolare: il compressore lavora con salto di pressione alto. Controlla l\'acqua.',go:sh>10?'c':'=portata'};}},
+  c:{k:'meas',t:'Misura il liquido in uscita dallo scambiatore a piastre',why:'Come per la resa bassa: sottoraffreddamento basso vuol dire che manca gas.',how:['Sonda a pinza sul tubo del liquido: punto 1'],tool:['pinza'],pr:[['liq_out','Sonda sul liquido']],hl:['liq'],
+   f:[{k:'tliq',l:'Temperatura del liquido',u:'°C',d:48.6}],
+   calc:(V,S)=>{const sc=tsat(S.hp)-V.tliq;return{rows:[['Condensazione',NF(tsat(S.hp),1)+' °C'],['Sottoraffreddamento',NF(sc,1)+' K']],key:['SC',sc],ok:sc>=3,msg:sc<3?'Manca refrigerante.':'La carica c\'è: controlla il filtro.',go:sc<3?'=leakc':'d'};}},
+  d:{k:'meas',t:'Misura prima e dopo il filtro deidratatore',why:'Un filtro intasato affama la valvola e quindi il compressore.',how:['Sonda 1 prima del filtro, sonda 2 dopo'],tool:['pinza'],pr:[['filt_in','Prima del filtro'],['filt_out','Dopo il filtro']],hl:['filt'],
+   f:[{k:'tin',l:'Prima del filtro',u:'°C',d:44},{k:'tout',l:'Dopo il filtro',u:'°C',d:43.5}],
+   calc:(V)=>{const dt=V.tin-V.tout;return{rows:[['Differenza attraverso il filtro',NF(dt,1)+' K']],key:['ΔT filtro',dt],ok:dt<=2,msg:dt>2?'Filtro intasato.':'Filtro pulito: valvola ostruita.',go:dt>2?'=filtro':'=eevblk'};}}}},
+ LIQ:{t:'Compressore rumoroso, aspirazione brinata',m:'heat',sub:'Riscaldamento: brina sul tubo che entra nel compressore, rumore metallico',al:['LIQ'],tag:'Ritorno di liquido: salva il compressore',
+  S:ALS.LIQ,
+  start:'a',n:{
+  a:{k:'meas',t:'Misura la temperatura di aspirazione',why:'Se il tubo di aspirazione è brinato il gas arriva al compressore ancora liquido. Il surriscaldamento lo conferma.',how:['Sonda a pinza sul tubo di aspirazione vicino al compressore: punto 1'],tool:['pinza'],pr:[['suc','Sonda in aspirazione']],hl:['suc'],
+   f:[{k:'tsuc',l:'Temperatura di aspirazione',u:'°C',d:-2}],
+   calc:(V,S)=>{const sh=V.tsuc-tsat(S.lp);return{rows:[['Evaporazione',NF(tsat(S.lp),1)+' °C'],['Surriscaldamento',NF(sh,1)+' K (normale 4–8 K)']],key:['SH',sh],ok:sh>=3,msg:sh<3?'Surriscaldamento quasi zero: arriva liquido al compressore.':'Surriscaldamento regolare: il rumore non viene dal circuito.',go:sh<3?'b':'=mount'};}},
+  b:{k:'meas',t:'Confronta la tua misura con la sonda della macchina',why:'La valvola di espansione regola leggendo la sonda Th. Se la sonda sbaglia, la valvola apre troppo.',how:['Nessuna nuova misura: Athemis confronta la tua lettura con la sonda Th'],tool:['app'],pr:[['suc','Stesso punto della sonda Th']],hl:['suc'],
+   f:[{k:'tsuc',l:'La tua misura',u:'°C',d:-2},{k:'th',l:'Sonda Th su Athemis',u:'°C',d:-2.2,a:'th'}],
+   calc:(V)=>{const d=V.th-V.tsuc;return{rows:[['Differenza',NF(d,1)+' K']],key:['Δ Th',d],ok:Math.abs(d)<=2,msg:Math.abs(d)>2?'La sonda Th legge male.':'La sonda Th è giusta.',go:Math.abs(d)>2?'=thcal':'c'};}},
+  c:{k:'meas',t:'Guarda quanto è aperta la valvola di espansione',why:'Se Athemis la comanda quasi chiusa e il liquido passa lo stesso, la valvola trafila.',how:['Valore da Athemis'],tool:['app'],pr:[],hl:['eev'],
+   f:[{k:'eev',l:'Apertura valvola',u:'%',d:16,a:'eev'}],
+   calc:(V)=>({rows:[['Apertura valvola',NF(V.eev,0)+' %']],key:['EEV',V.eev],ok:false,msg:V.eev<35?'Comandata quasi chiusa ma passa liquido: la valvola trafila.':'Valvola molto aperta con surriscaldamento zero: controlla il sottoraffreddamento.',go:V.eev<35?'=eevopen':'d'})},
+  d:{k:'meas',t:'Misura il liquido in uscita dallo scambiatore a piastre',why:'Troppo refrigerante allaga la batteria anche con la valvola che regola.',how:['Sonda a pinza sul tubo del liquido: punto 1'],tool:['pinza'],pr:[['liq_out','Sonda sul liquido']],hl:['liq'],
+   f:[{k:'tliq',l:'Temperatura del liquido',u:'°C',d:33}],
+   calc:(V,S)=>{const sc=tsat(S.hp)-V.tliq;return{rows:[['Sottoraffreddamento',NF(sc,1)+' K']],key:['SC',sc],ok:sc<=12,msg:sc>12?'Troppo refrigerante nel circuito.':'Carica giusta: la valvola non regola.',go:sc>12?'=overch':'=eevopen'};}}}},
+ DEFM:{t:'Sbrinamenti continui, batteria ghiacciata',m:'heat',sub:'Riscaldamento: la batteria si riempie di ghiaccio e la macchina sbrina di continuo',al:['DEF','LP','TS'],tag:'Sonda, aria o carica: in tre misure',
+  S:ALS.DEF,
+  start:'a',n:{
+  a:{k:'meas',t:'Misura la temperatura della batteria accanto alla sonda T3',why:'La macchina decide quando sbrinare leggendo T3. Se la sonda legge più freddo del vero, sbrina anche quando non serve.',how:['Termometro a contatto sul tubetto dove è fissata la sonda T3: punto 1'],tool:['term'],pr:[['coil_t3','Accanto alla sonda T3']],hl:['evap'],
+   f:[{k:'tc3',l:'Temperatura misurata',u:'°C',d:-10.6},{k:'t3',l:'Sonda T3 su Athemis',u:'°C',d:-11,a:'t3'}],
+   calc:(V)=>{const d=V.t3-V.tc3;return{rows:[['Differenza',NF(d,1)+' K']],key:['Δ T3',d],ok:Math.abs(d)<=3,msg:Math.abs(d)>3?'La sonda T3 legge male.':'La sonda T3 è giusta: la batteria è davvero così fredda.',go:Math.abs(d)>3?'=t3':'b'};}},
+  b:{k:'meas',t:'Athemis confronta l\'aria con l\'evaporazione',why:'Se il gas evapora molto sotto la temperatura dell\'aria, l\'aria passa male sulla batteria.',how:['Nessuna misura'],tool:['app'],pr:[],hl:['evap'],
+   f:[{k:'tair',l:'Aria esterna',u:'°C',d:2,a:'tair'}],
+   calc:(V,S)=>{const ap=V.tair-tsat(S.lp);return{rows:[['Evaporazione',NF(tsat(S.lp),1)+' °C'],['Differenza aria-gas',NF(ap,1)+' K']],key:['Δ aria-gas',ap],ok:ap<=12,msg:ap>12?'L\'aria passa male: controlla il ventilatore.':'Scambio con l\'aria regolare: il ghiaccio resta perché l\'acqua non scarica.',go:ap>12?'c':'=drain'};}},
+  c:{k:'meas',t:'Controlla la velocità del ventilatore',why:'Con la macchina a pieno carico il ventilatore deve girare veloce.',how:['Valore da Athemis; guarda anche che la pala non sfreghi sul ghiaccio'],tool:['app','occhi'],pr:[],hl:['evap'],
+   f:[{k:'rpm',l:'Velocità ventilatore',u:'giri/min',d:300,a:'rpm'}],
+   calc:(V)=>({rows:[['Velocità ventilatore',NF(V.rpm,0)+' giri/min (attesa sopra 450)']],key:['Ventilatore',V.rpm],ok:V.rpm>=450,msg:V.rpm<450?'Il ventilatore gira lento a pieno carico.':'Il ventilatore va: la batteria è sporca.',go:V.rpm<450?'=fanm':'=coil'})}}}
+};
+const KU={SC:['Sottoraffreddamento','K'],SH:['Surriscaldamento','K'],'ΔT filtro':['Salto sul filtro','K'],'ΔT acqua':['Salto termico acqua','K'],'Δ manometro':['Manometro − H-SEN','bar'],'Δ gas-acqua':['Gas − acqua','K'],'Δ aria-gas':['Aria − gas','K'],'Δ Tp':['Tp − misura','K'],'Δ Th':['Th − misura','K'],'Δ T3':['T3 − misura','K'],EEV:['Apertura valvola','%'],Ventilatore:['Ventilatore','giri/min']};
+const kLab=(a,b)=>{const k=KU[a]||[a,''];return k[0]+' '+NF(b,a==='Ventilatore'||a==='EEV'?0:1)+(k[1]?' '+k[1]:'');};
+const RESBL={filtro:['filt'],eevblk:['eev','filt'],eevopen:['eev'],eevdrv:['eev'],thcal:['suc'],hsencal:['disc'],hpsw:['disc'],tp:['disc'],scaling:['cond'],portata:['cond'],overch:['liq'],leakc:['liq','evap'],t3:['evap'],coil:['evap'],fanm:['evap'],drain:['evap'],setacqua:['evap'],curve:['cond'],mount:['comp']};
+const ALPLAIN={LPR:'In raffreddamento la macchina fa il contrario dell\'inverno: prende il calore dall\'acqua nello scambiatore a piastre e lo butta fuori dalla batteria. Se al lato freddo arriva poco liquido, la pressione crolla, come un bruciatore con il filtro del gas sporco che va bene al minimo e si spegne al massimo.',LIQ:'Il compressore deve aspirare solo gas, come una pompa che non deve aspirare aria. Se gli arriva liquido fa rumore e si rovina: la valvola di espansione sta lasciando passare troppo refrigerante.'};
+const ALDONT={LPR:'Non dichiarare «macchina scarica» e non aggiungere gas senza aver misurato il sottoraffreddamento: con R290 la carica va fatta a peso.',LIQ:'Non lasciare la macchina in funzione per giorni in queste condizioni: il compressore si danneggia.'};
+const FLOWREC={LPR:'LPC',LIQ:'LIQ',HP:'HPH',LP:'DEFM',P4:'P4M',COP:'RESA',DEF:'DEFM',TS:'DEFM'};
+
+/* schema frigo base con i punti dove mettere le sonde */
+const FPIN={liq_out:[620,284,'r'],filt_in:[620,318,'r'],filt_out:[620,398,'r'],suc:[220,322,'l'],disc:[220,178,'l'],disc_srv:[220,140,'l'],coil_t3:{heat:[220,410,'r'],cool:[620,180,'l']}};
+const FPIN2={liq_out:[810,262,'l'],filt_in:[810,318,'l'],filt_out:[810,368,'l'],suc:[355,470,'r'],disc:[355,294,'r'],disc_srv:[355,262,'r'],coil_t3:{heat:[674,520,'r'],cool:[707,244,'r']}};
+function flowCirc(u,F,V,pins,hl){
+  const S=F.S,m=MODELS[u.model],cool=F.m==='cool',tc=tsat(S.hp),te=tsat(S.lp),al=F.al||[];
+  const tsuc=V.tsuc!=null?+V.tsuc:null;
+  const D={mode:F.m,run:true,hz:S.hz,hp:S.hp,lp:S.lp,tc,te,tdis:V.tdm!=null?+V.tdm:S.tp,th:tsuc!=null?tsuc:S.th,sh:tsuc!=null?tsuc-te:S.sh,tliq:V.tliq!=null?+V.tliq:tc-5,eev:V.eev!=null?+V.eev:S.eev,
+    twin:V.twin!=null?+V.twin:S.twin,twout:V.twout!=null?+V.twout:S.twout,flow:V.flow!=null?+V.flow:S.flow,pump:80,fsq:m.fs,tair:S.tair,fan:clamp(S.rpm/(m.g==='c'?7.8:6),0,100),t3:S.t3!=null?S.t3:(cool?tc-4:te+2),
+    ko:{hp:al.includes('HP'),lp:al.includes('LPR')||al.includes('LP')&&F.m==='cool',tdis:al.includes('P4'),fs:al.includes('FLW')},hl:hl||[]};
+  frigoCalc(D,m);
+  D.pins=(pins||[]).map(([k,l],i)=>{let c=FPIN2[k];if(!c)return null;if(!Array.isArray(c))c=c[F.m];return[c[0],c[1],c[2],l,i+1];}).filter(Boolean);
+  return frigoSVG(D);
+}
+/* punti di misura sullo schema della macchina (coordinate dello schema Confida) */
+const MPIN={liq_out:{heat:[612,318],cool:[440,445]},filt_in:{heat:[560,470],cool:[512,486]},filt_out:{heat:[512,486],cool:[560,470]},suc:[168,210],disc:[112,318],disc_srv:[112,150],coil_t3:[476,345]};
+const BL2C={cond:{heat:['phx'],cool:['coil','fan']},evap:{heat:['coil','fan','t3'],cool:['phx']},liq:{heat:['t2','receiver'],cool:['tl']},filt:['filter'],eev:['eev'],suc:['th','lsen'],disc:['tp','hsen','hpsw'],comp:['comp']};
+
+const FL={};
+const flState=u=>FL[u.id]||(FL[u.id]={id:null,cur:null,path:[],V:{},calc:null,res:null,view:'circ'});
+function flStart(u,id){const f=flState(u),F=FLOWS[id];Object.assign(f,{id,cur:F.start,path:[],V:{},calc:null,res:null,view:'circ'});dgState(u).tree=null;}
+function flGo(u){const f=flState(u),F=FLOWS[f.id],n=F.n[f.cur];const c=f.calc;
+  const go=n.k==='info'?n.next:c.go;f.path.push({k:f.cur,c,key:c&&c.key?[...c.key,c.ok]:null});f.calc=null;
+  if(go[0]==='=')f.res=go.slice(1);else f.cur=go;}
+function flBack(u){const f=flState(u);if(f.res){f.res=null;return;}const p=f.path.pop();if(p){f.cur=p.k;f.calc=p.c;}}
+function flKeys(f){return f.path.filter(p=>p.key).map(p=>p.key).concat(f.calc&&f.calc.key?[[...f.calc.key,f.calc.ok]]:[]);}
+function flowList(u){
+  const rec=u.alarm&&FLOWREC[u.alarm];const f=flState(u);
+  return `<section class="card panel"><div class="sechead"><span class="label">Diagnosi con le misure</span><span class="sub">Tu misuri con manometri e sonde, Athemis calcola e ti dice dove guardare</span></div>
+   <div class="flg">${Object.entries(FLOWS).map(([id,F])=>`<button class="flb${f.id===id?' sel':''}" data-flstart="${u.id}|${id}"><span class="flm ${F.m}">${F.m==='cool'?'Raffreddamento':'Riscaldamento'}</span><b>${esc(F.t)}</b><small>${esc(F.sub)}</small><span class="fltag">${rec===id?'<i>Consigliato per questo allarme</i> · ':''}${esc(F.tag)}</span></button>`).join('')}</div></section>`;
+}
+function flowSide(u,L,f,n,parts){
+  const F=FLOWS[f.id],m=F.m,view=f.view||'circ';
+  const pins=(n&&n.pr)||(f.path.length?F.n[f.path[f.path.length-1].k].pr:[])||[];
+  const hl=(n&&n.hl)||[];const cc=[...new Set(hl.flatMap(b=>{const x=BL2C[b];return Array.isArray(x)?x:x[m];}))];
+  const mp=pins.map(([k],i)=>{let c=MPIN[k];if(!c)return null;if(!Array.isArray(c))c=c[m];return[c[0],c[1],i+1];}).filter(Boolean);
+  const V=Object.assign({},f.V,{_k:flKeys(f).map(([a,b,ok])=>[a,b,ok])});
+  const tabs=[['circ','Schema e sonde'],['foto','Foto'],['expl','Esploso ricambi']];
+  let body='';
+  if(view==='circ')body=`<div class="circ2 fl2"><div class="cbox"><h4>Dove misurare · schema base</h4>${flowCirc(u,F,f.V,pins,hl)}</div><div class="cbox"><h4>Gli stessi punti sulla tua Confida</h4>${synoptic(u,L,cc,mp)}</div></div>`;
+  if(view==='foto')body=photoHTML(cc.includes('coil')?'coil':cc.includes('phx')?'phx':'hp');
+  if(view==='expl'){const ids=(parts||[]).map(k=>partOf(k,u.model).id).filter(Boolean);body=explodedHTML(u,ids,false)+`<span class="sub">${(parts||[]).map(k=>{const p=partOf(k,u.model);return `${p.id?'Pos. '+p.id+' · ':''}${esc(p.n)} · cod. ${p.code}`;}).join('<br>')||'Nessun ricambio per questo passo'}</span>`;}
+  return `<div class="seg sidet">${tabs.map(([k,l])=>`<button data-flview="${u.id}|${k}" aria-pressed="${view===k}">${l}</button>`).join('')}</div>${body}`;
+}
+function flowHTML(u,L){
+  const f=flState(u),F=FLOWS[f.id],keys=Object.keys(F.n);
+  const trail=f.path.map((p,i)=>`<span class="tr ${p.key?(p.key[2]?'y':'n'):'y'}">${i+1}. ${esc(F.n[p.k].t)}${p.key?` <b>${kLab(p.key[0],p.key[1])}</b>`:' <b>✓</b>'}</span>`).join('');
+  const head=`<div class="wz-h"><div><span class="label" style="color:var(--accent)">${!isCAT()&&f.rep?`Sessione condivisa con ${esc(CATS[u.cat].n)} · valori misurati dal CAT · `:''}Diagnosi con le misure · ${esc(F.t)} · ${F.m==='cool'?'raffreddamento':'riscaldamento'}</span><h3>${f.res?(!isCAT()&&f.rep?'Conclusione di Athemis con i valori del CAT':'Ecco cosa hai trovato'):'Passo '+(f.path.length+1)+' · '+esc(F.n[f.cur].t)}</h3></div><div class="dots">${keys.map((x,i)=>`<i class="${i<f.path.length?'d':''}${!f.res&&i===f.path.length?' c':''}"></i>`).join('')}<i class="end${f.res?' c':''}"></i></div></div>${trail?`<div class="trail">${trail}</div>`:''}`;
+  const btnX=`<button class="btn" data-flexit="${u.id}">Esci</button>`;
+  if(f.res){const r=RES[f.res];const last=F.n[f.path[f.path.length-1].k];
+    return `<section class="card wz res">${head}<div class="wz-b stk"><div class="wz-main">
+     <div class="found"><span class="label">${!isCAT()&&f.rep?'Causa indicata da Athemis con le misure del CAT':'Causa individuata con le tue misure'}</span><h2>${esc(r.t)}</h2><div class="uchips">${r.remote?'<span class="chip ok">Risolvibile da remoto</span>':''}${r.fgas?'<span class="chip gas">Serve abilitazione R290</span>':''}${r.time&&r.time!=='—'?`<span class="chip idle">Tempo stimato ${r.time}</span>`:''}</div></div>
+     <div class="fkh">${flKeys(f).map(([a,b,ok])=>`<span class="sfp ${ok?'ok':'ko'}">${ok?'✓':'✕'} ${kLab(a,b)}</span>`).join('')}</div>
+     <span class="label">Cosa fare</span><ol class="fixl">${r.fix.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+     ${(r.parts||[]).map(x=>{const p=partOf(x,u.model);return `<div class="partc"><span class="label">Ricambio${p.id?' · posizione '+p.id+' nell\'esploso':''}</span><b>${esc(p.n)}</b><span class="num">Codice ${p.code} · Confida ${u.model}</span>${p.note?`<span class="sub">${esc(p.note)}</span>`:''}</div>`;}).join('')}
+     ${supBox(u,f)}
+     <div class="wz-btns"><button class="btn primary" data-flsave="${u.id}">${!isCAT()?'Invia questa conclusione al centro assistenza':u.alarm?'Chiudi l\'intervento con questa causa':'Registra l\'esito nello storico'}</button>${r.remote?`<button class="btn o" data-ut="tele">Vai al telecontrollo</button>`:''}<button class="btn" data-flback="${u.id}">← Indietro</button><button class="btn" data-flreset="${u.id}">Ricomincia</button>${btnX}</div>
+    </div><div class="wz-side">${flowSide(u,L,f,{hl:RESBL[f.res]||last.hl,pr:[]},r.parts)}</div></div></section>`;}
+  const n=F.n[f.cur];const c=f.calc;
+  let body='';
+  if(n.k==='info')body=`<div class="athrows">${n.ath(F.S).map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')}</div><div class="wz-btns"><button class="btn primary" data-flnext="${u.id}">Ho capito, avanti →</button></div>`;
+  else{
+    body=`<div class="mz">${n.f.map(x=>{const v=f.V[x.k];return `<label class="mzf${x.a?' ath':''}"><span>${esc(x.l)}${x.a?' <i>da Athemis</i>':''}</span><span class="mzi"><input type="number" step="0.1" inputmode="decimal" data-flin="${u.id}|${x.k}" value="${v!=null?v:(x.a?F.S[x.a]:'')}" placeholder="—"><em>${x.u}</em></span></label>`;}).join('')}</div>
+     <div class="wz-btns"><button class="btn primary" data-flcalc="${u.id}">Calcola con Athemis</button>${n.f.some(x=>!x.a)?`<button class="btn" data-fldemo="${u.id}">Usa i valori della demo</button>`:''}</div>
+     ${c?`<div class="athc ${c.ok?'ok':'ko'}"><span class="label">Athemis ha calcolato</span><div class="athrows">${c.rows.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')}</div><p>${esc(c.msg)}</p><button class="btn primary" data-flnext="${u.id}">${c.go[0]==='='?'Vedi la causa →':'Prossimo controllo →'}</button></div>`:''}`;}
+  return `<section class="card wz">${head}<div class="wz-b stk"><div class="wz-main">
+    <p class="why"><b>Perché:</b> ${esc(n.why)}</p>
+    ${n.how?`<span class="label">Come si fa</span><ul class="howl">${n.how.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>`:''}
+    ${n.tool?`<div class="toolrow">${n.tool.map(t=>`<span class="tool">${ico(TOOLS[t][1],14)}${TOOLS[t][0]}</span>`).join('')}</div>`:''}
+    ${body}
+    ${supBox(u,f)}
+    <div class="wz-btns" style="margin-top:4px">${f.path.length?`<button class="back" data-flback="${u.id}">← Torna al passo precedente</button>`:''}${!isCAT()&&f.rep?`<button class="btn sm" data-flrep="${u.id}">Riparti dal passo 1 con i valori del CAT</button>`:''}${btnX}</div>
+   </div><div class="wz-side">${flowSide(u,L,f,n,null)}</div></div></section>`;
+}
+function flowClick(t){
+  const a=(s)=>{const e=t.closest('['+s+']');return e?e.getAttribute(s).split('|'):null;};
+  const U=id=>FLEET.find(x=>x.id===id);let r;
+  if(r=a('data-flstart')){flStart(U(r[0]),r[1]);renderUnit();setTimeout(()=>{const w=document.querySelector('.wz');if(w)w.scrollIntoView({behavior:'smooth',block:'start'});},50);return true;}
+  if(r=a('data-supask')){flState(U(r[0])).ask=r[1]==='1';renderUnit();return true;}
+  if(r=a('data-supsend')){const u=U(r[0]),f=flState(u);const m=(document.getElementById('supmsg-'+u.id)||{}).value||'';
+    u.sup={d:Date.now(),flow:f.id,V:Object.assign({},f.V),steps:f.path.map(p=>p.k),res:f.res,msg:m,status:'nuova',notes:{}};f.ask=false;toast('Richiesta inviata a REVIS: vedono il tuo percorso e i valori misurati e ti richiamano');renderUnit();return true;}
+  if(r=a('data-flrep')){const u=U(r[0]);flReplay(u,u.sup,0);renderUnit();return true;}
+  if(r=a('data-supnote')){const u=U(r[0]),f=flState(u),v=(document.getElementById('supnote-'+u.id)||{}).value||'';if(!v.trim()){toast('Scrivi prima l\'indicazione');return true;}(u.sup.notes||(u.sup.notes={}))[f.res?'_res':f.cur]=v;toast('Indicazione inviata a '+CATS[u.cat].n+' (simulato)');renderUnit();return true;}
+  if(r=a('data-flcalc')){const u=U(r[0]),f=flState(u),F=FLOWS[f.id],n=F.n[f.cur];const V={};
+    for(const x of n.f){const raw=f.V[x.k]!=null?f.V[x.k]:(x.a?F.S[x.a]:null);if(raw==null||raw===''||isNaN(+raw)){toast('Inserisci: '+x.l);return true;}V[x.k]=+raw;f.V[x.k]=+raw;}
+    f.calc=n.calc(V,F.S,u);renderUnit();return true;}
+  if(r=a('data-fldemo')){const u=U(r[0]),f=flState(u),n=FLOWS[f.id].n[f.cur];n.f.forEach(x=>{f.V[x.k]=x.d;});f.calc=null;renderUnit();return true;}
+  if(r=a('data-flnext')){flGo(U(r[0]));renderUnit();return true;}
+  if(r=a('data-flback')){flBack(U(r[0]));renderUnit();return true;}
+  if(r=a('data-flreset')){const u=U(r[0]);flStart(u,flState(u).id);renderUnit();return true;}
+  if(r=a('data-flexit')){const u=U(r[0]);flState(u).id=null;renderUnit();return true;}
+  if(r=a('data-flview')){flState(U(r[0])).view=r[1];renderUnit();return true;}
+  if((r=a('data-flsave'))&&!isCAT()){const u=U(r[0]),f=flState(u),R=RES[f.res];if(u.sup){u.sup.prop={d:Date.now(),res:f.res,keys:flKeys(f)};u.sup.status='risposta';}toast('Conclusione inviata a '+CATS[u.cat].n+': «'+R.t+'» (simulato)');renderUnit();return true;}
+  if(r=a('data-flsave')){const u=U(r[0]),f=flState(u),R=RES[f.res],F=FLOWS[f.id];const desc=R.t+' · '+flKeys(f).map(([a,b])=>kLab(a,b)).join(', ');const parts=(R.parts||[]).map(x=>partOf(x,u.model).n);
+    if(u.alarm)closeAlarm(u,!!R.remote,desc,parts);else{u.iv.unshift({d:Date.now(),type:'Diagnosi con misure',cat:ME,code:'—',key:null,desc,parts,h:0,remote:false,w:warr(u)[0]==='ok'});toast('Esito registrato nello storico dell\'unità');}
+    f.id=null;renderUnit();return true;}
+  return false;
+}
+document.addEventListener('input',e=>{const i=e.target.closest('[data-flin]');if(!i)return;const[id,k]=i.dataset.flin.split('|');const f=flState(FLEET.find(x=>x.id===id));f.V[k]=i.value===''?null:i.value;f.calc=null;
+  const c=document.querySelector('.athc');if(c)c.remove();});
+
+/* pagina «Guasti guidati con misure» */
+function flowUnit(id){const F=FLOWS[id],m=FLEET.filter(u=>u.cat===ME&&u.status!=='off');return m.find(u=>F.al.includes(u.alarm))||m.find(u=>!u.alarm)||m[0];}
+function renderGuasti(){
+  document.getElementById('guasti').innerHTML=`<div class="flg big">${Object.entries(FLOWS).map(([id,F])=>{const u=flowUnit(id);const st=Object.values(F.n).filter(n=>n.k==='meas'&&n.pr&&n.pr.length).length;
+   return `<button class="flb" data-flopen="${id}"><span class="flm ${F.m}">${F.m==='cool'?'Raffreddamento':'Riscaldamento'}</span><b>${esc(F.t)}</b><small>${esc(F.sub)}</small><span class="fltag">${esc(F.tag)}</span><span class="fltag">${Object.keys(F.n).length} passi · ${st} misure con sonda · demo su ${u.id} ${esc(u.city)}</span><span class="flgo">Apri il percorso →</span></button>`;}).join('')}</div>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-flopen]');if(!b)return;const id=b.dataset.flopen,u=flowUnit(id);flStart(u,id);selId=u.id;utab='diag';go('unita-'+u.id);});
+
+/* ===== supporto REVIS: il CAT chiede aiuto, la casa madre ripete la diagnosi con lui ===== */
+function isCAT(){return typeof ME!=='undefined';}
+function flReplay(u,sup,upto){
+  const F=FLOWS[sup.flow];flStart(u,sup.flow);const f=flState(u);f.V=Object.assign({},sup.V);f.rep=sup;let g=0;
+  while(!f.res&&g++<15){if(upto!=null&&f.path.length>=upto)break;const n=F.n[f.cur];if(n.k==='info'){flGo(u);continue;}
+    const V={};let miss=false;for(const x of n.f){const raw=f.V[x.k]!=null?f.V[x.k]:(x.a?F.S[x.a]:null);if(raw==null){miss=true;break;}V[x.k]=+raw;}
+    if(miss)break;f.calc=n.calc(V,F.S,u);if(sup.steps&&f.path.length>=sup.steps.length-1&&!sup.res)break;flGo(u);}
+}
+function supBox(u,f){
+  if(isCAT()){
+    if(u.sup&&u.sup.status!=='chiusa')return `<div class="supb sent"><b>📞 Richiesta di supporto inviata a REVIS · ${fmtDT(u.sup.d)}</b><span class="sub">REVIS vede il percorso che hai fatto e i valori che hai misurato, passo per passo. ${u.sup.prop?'<b style="color:var(--ok)">REVIS ha risposto: '+esc(RES[u.sup.prop.res].t)+'</b>':'Ti richiamano per rifare la diagnosi insieme.'}</span>${Object.values(u.sup.notes||{}).map(n=>`<blockquote>${esc(n)}</blockquote>`).join('')}</div>`;
+    if(f.ask)return `<div class="supb"><b>Chiedi supporto a REVIS</b><span class="sub">REVIS riceve il percorso fatto con Athemis e tutti i valori misurati: non dovrai rispiegare niente al telefono.</span><textarea id="supmsg-${u.id}" rows="3" class="exq" placeholder="Cosa non torna?">Ho seguito la guida Athemis ma il problema non si risolve. </textarea><div class="wz-btns"><button class="btn primary sm" data-supsend="${u.id}">Invia a REVIS e chiedi di essere richiamato</button><button class="btn sm" data-supask="${u.id}|0">Annulla</button></div></div>`;
+    return `<div class="supb ask"><span>Non riesci a chiudere il problema nonostante la guida?</span><button class="btn o sm" data-supask="${u.id}|1">📞 Chiama REVIS</button></div>`;
+  }
+  if(!f.rep)return '';const k=f.res?'_res':f.cur,note=(f.rep.notes||{})[k];
+  return `<div class="supb oem"><b>Indicazione di REVIS al centro assistenza ${f.res?'su questa conclusione':'su questo passo'}</b>${note?`<blockquote>${esc(note)}</blockquote><span class="sub" style="color:var(--ok)">Inviata</span>`:`<textarea id="supnote-${u.id}" rows="2" class="exq" placeholder="Es. con aria a 8 °C verifica la regolazione di condensazione prima di cambiare la valvola"></textarea><div class="wz-btns"><button class="btn sm" data-supnote="${u.id}">Invia al CAT</button></div>`}</div>`;
+}
+
 {
 const F={q:'',model:'',cat:'',st:'all',w:'all'};let selId=null,utab='stato';
 const STF=[['all','Tutte'],['alarm','In allarme'],['ok','In funzione'],['off','Offline']],WF=[['all','Tutte'],['in','In garanzia'],['out','Fuori garanzia']];
@@ -1027,6 +1740,43 @@ const allIv=()=>FLEET.flatMap(u=>u.iv.filter(i=>i.key).map(i=>Object.assign({u},
 const effPct=u=>u.status==='off'?null:u.eff*100;
 const TICKET={'CF-1002':'Ricambio in arrivo','CF-1005':'Intervento programmato','CF-1011':'Preso in carico','CF-1014':'Preso in carico','CF-1018':'Da prendere in carico','CF-1023':'Preso in carico','CF-1009':'Gestito da remoto','CF-1035':'Da prendere in carico','CF-1040':'Intervento programmato','CF-1044':'Preso in carico','CF-1047':'Da prendere in carico'};
 
+const tkt=u=>{const e=escal(u,1);if(u.acts&&u.acts.length&&e)return e.lv==='ok'?ESCLV.ok[0]:e.lv==='red'?'Da prendere in carico':e.lv==='orange'?'Sul campo da programmare':e.lv==='yellow'?'Cliente non raggiungibile':'Preso in carico';return TICKET[u.id]||(u.acts&&!u.acts.length?'Da prendere in carico':'Preso in carico');};
+const escList=()=>FLEET.map(u=>({u,e:escal(u)})).filter(x=>x.e&&x.e.lv!=='ok'&&x.e.lv!=='active').sort((a,b)=>['red','orange','yellow'].indexOf(a.e.lv)-['red','orange','yellow'].indexOf(b.e.lv)||b.e.age-a.e.age);
+function escBar(){
+  const L=escList(),n=lv=>L.filter(x=>x.e.lv===lv).length,urg=n('red')+n('orange');const el=document.getElementById('esc-bar');
+  if(!L.length){el.innerHTML='';return;}
+  el.innerHTML=`<button class="escbar" data-esc="1"><span class="ei">!</span><span><b>Escalation · ${urg} ${urg===1?'allarme richiede':'allarmi richiedono'} la casa madre</b><br><span class="sub">${[n('red')?`${n('red')} in allarme da più di ${ESCTHR} h senza azioni del centro assistenza`:'',n('orange')?`${n('orange')} con intervento sul campo da programmare`:'',n('yellow')?`${n('yellow')} con cliente non raggiungibile`:''].filter(Boolean).join(' · ')}</span></span><span class="go">Vedi e sollecita →</span></button>`;
+}
+function renderEsc(){
+  const L=escList(),ok=FLEET.map(u=>({u,e:escal(u)})).filter(x=>x.e&&(x.e.lv==='ok'||x.e.lv==='active'));
+  document.getElementById('esc').innerHTML=`<div class="sechead"><h2>Escalation alla casa madre</h2><span class="sub">Allarmi aperti da più giorni: Athemis controlla le azioni registrate dal centro assistenza e avvisa REVIS solo quando serve</span></div>
+   <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="label">Avvisa la casa madre dopo</span><div class="seg">${[24,48,72].map(h=>`<button data-thr="${h}" aria-pressed="${ESCTHR===h}">${h} h</button>`).join('')}</div><span class="sub">di allarme aperto</span></div>
+   <div class="rule"><div><b>Rosso · senza azioni</b>Nessun contatto, nessun intervento da remoto, nessun intervento programmato.</div><div><b>Arancio · sul campo da programmare</b>Il centro assistenza ha agito da remoto, non è bastato e da oltre 48 h non c'è un intervento sul posto.</div><div><b>Giallo · cliente non raggiungibile</b>Telefonate o messaggi senza risposta: valgono come azione. Nessun sollecito, ma la casa madre può scrivere al cliente.</div><div><b>Nessun avviso</b>Intervento programmato, ricambio ordinato o problema risolto.</div></div>
+   ${L.length?`<div class="escg">${L.map(({u,e})=>escCard(u,e)).join('')}</div>`:'<p class="sub">Nessun allarme oltre la soglia.</p>'}
+   ${ok.length?`<span class="sub">Oltre la soglia ma gestiti regolarmente: ${ok.map(({u,e})=>`<a href="#unita-${u.id}">${u.id}</a> (${esc(e.t.toLowerCase())})`).join(' · ')}</span>`:''}`;
+}
+function escCard(u,e){
+  const k=KB[u.alarm],ls=(u.soll||[]).filter(s=>!s.ans).slice(-1)[0];
+  const btn=e.lv==='yellow'?`<button class="btn o sm" data-esccli="${u.id}">Scrivi al cliente a nome REVIS</button>`
+    :!e.inW?`<span class="sub">Fuori garanzia: il sollecito è a discrezione della casa madre.</span><button class="btn sm" data-escsol="${u.id}">Invia comunque un sollecito</button>`
+    :ls?`<span class="chip crit">Sollecito inviato ${fmtDT(ls.d)} · nella dashboard del CAT</span><button class="btn sm" data-escsol="${u.id}">Sollecita di nuovo</button>`
+    :`<button class="btn primary sm" data-escsol="${u.id}">Invia sollecito urgente al CAT</button>`;
+  return `<div class="escc ${e.lv}"><div class="meta"><span class="chip ${ESCLV[e.lv][1]}">${ESCLV[e.lv][0]}</span><span class="chip ${warr(u)[0]}">${warr(u)[1]}</span><span class="chip idle">Aperto da ${hrs(e.age)}</span></div>
+   <h4>${u.id} · ${esc(u.city)} · ${esc(k.t)}</h4><span class="sub">${esc(CATS[u.cat].n)} · ${esc(u.client)} · Confida ${u.model}</span>
+   <p class="why">${esc(e.w)}</p>${(u.acts||[]).length?`<details><summary class="sub">Azioni del centro assistenza (${u.acts.length})</summary>${actsHTML(u)}</details>`:''}
+   <div class="wz-btns">${btn}<button class="btn sm" data-open="${u.id}">Apri unità</button></div></div>`;
+}
+const supList=()=>FLEET.filter(u=>u.sup&&u.sup.status!=='chiusa');
+function supBar(){const L=supList().filter(u=>u.sup.status==='nuova'),el=document.getElementById('sup-bar');
+  el.innerHTML=L.length?`<button class="supbar" data-supgo="${L[0].id}"><span class="ei">📞</span><span><b>${L.length===1?'Un centro assistenza chiede':L.length+' centri assistenza chiedono'} supporto tecnico</b><br><span class="sub">${L.map(u=>`${esc(CATS[u.cat].n)} su ${u.id} · ${esc(KB[u.alarm]?KB[u.alarm].t:'')}`).join(' · ')}</span></span><span class="go">Rivedi la diagnosi con il CAT →</span></button>`:'';}
+function renderSup(){
+  const L=supList(),el=document.getElementById('sup');if(!L.length){el.hidden=true;return;}el.hidden=false;
+  el.innerHTML=`<div class="sechead"><h2>Richieste di supporto dai centri assistenza</h2><span class="sub">Il CAT ha seguito la guida Athemis senza chiudere il problema: qui trovi il suo percorso e i valori misurati</span></div>
+   <div class="escg">${L.map(u=>{const s=u.sup,F=FLOWS[s.flow];return `<div class="escc" style="border-left-color:#b48cff"><div class="meta"><span class="chip ${s.status==='nuova'?'crit':s.status==='risposta'?'ok':'mode'}">${s.status==='nuova'?'Nuova · da richiamare':s.status==='risposta'?'Risposta inviata':'In corso'}</span><span class="chip ${warr(u)[0]}">${warr(u)[1]}</span><span class="chip idle">${fmtDT(s.d)}</span></div>
+    <h4>${u.id} · ${esc(u.city)} · ${esc(KB[u.alarm]?KB[u.alarm].t:'')}</h4><span class="sub">${esc(CATS[u.cat].n)} · ${esc(u.client)} · percorso «${esc(F.t)}» · ${s.steps.length} passi${s.res?' · conclusione Athemis: '+esc(RES[s.res].t):''}</span>
+    <blockquote style="margin:0;padding:10px 12px;border-left:3px solid #b48cff;background:var(--panel,#0e1626);border-radius:0 10px 10px 0;font-size:14.5px;line-height:1.45">${esc(s.msg)}</blockquote>
+    <div class="wz-btns"><button class="btn primary sm" data-supopen="${u.id}">Rivedi la diagnosi passo passo</button><button class="btn sm" data-supcall="${u.id}">Chiama ${esc(CATS[u.cat].n)}</button></div></div>`;}).join('')}</div>`;
+}
 function strip(){
   const n=FLEET.length,on=FLEET.filter(u=>u.status!=='off').length,al=FLEET.filter(u=>u.alarm).length,w=FLEET.filter(u=>warr(u)[0]==='ok').length;
   const ef=FLEET.filter(u=>u.status!=='off');const avg=ef.reduce((a,u)=>a+u.eff,0)/ef.length*100;
@@ -1034,7 +1784,7 @@ function strip(){
   document.getElementById('strip').innerHTML=kpi('pin','var(--accent)',n,'Unità monitorate','flotta')+kpi('wifi','var(--ok)',on+' / '+n,'Online ora')+
     kpi('bell',al?'var(--warn)':'var(--ok)',al,'In allarme · apri','assistenza')+kpi('shield','var(--accent)',w+' / '+n,'In garanzia')+
     kpi('gauge','var(--ok)',NF(avg,0)+'%','COP reale vs targa · media','qualita')+kpi('clock','var(--warn)',hrs(mttr),'Risoluzione media in garanzia','assistenza');
-  const b=document.getElementById('tb-open');b.textContent=al;b.hidden=!al;
+  const b=document.getElementById('tb-open');b.textContent=al;b.hidden=!al;escBar();supBar();
 }
 function filtered(){return FLEET.filter(u=>{
   const s=(u.id+u.serial+u.city+u.client+u.prov).toLowerCase();if(F.q&&!s.includes(F.q.toLowerCase()))return false;
@@ -1079,18 +1829,21 @@ function renderAssist(){
   document.getElementById('a-rem').innerHTML=hbars(byRem,v=>NF(v,0)+'%','var(--ok)');
   const exp=FLEET.filter(u=>{const d=(u.wEnd-Date.now())/DAY;return d>0&&d<=120;}).sort((a,b)=>a.wEnd-b.wEnd);
   document.getElementById('a-exp').innerHTML=exp.map(u=>`<button class="al" data-open="${u.id}"><span class="sev" style="background:var(--accent)"></span><span class="m"><b>${u.id} · ${esc(u.city)}</b><span class="sub">${esc(u.client)} · Confida ${u.model}</span></span><span class="sub num">${fmtD(u.wEnd)}</span></button>`).join('')||'<p class="sub">Nessuna nei prossimi 120 giorni.</p>';
-  document.getElementById('a-open').innerHTML=open.sort((a,b)=>a.since-b.since).map(u=>{const k=KB[u.alarm],[wc,wl]=warr(u);const t=TICKET[u.id]||'Preso in carico';const h=(Date.now()-u.since)/36e5;
+  document.getElementById('a-open').innerHTML=open.sort((a,b)=>a.since-b.since).map(u=>{const k=KB[u.alarm],[wc,wl]=warr(u);const t=tkt(u);const h=(Date.now()-u.since)/36e5;
     return `<tr class="row" data-id="${u.id}" tabindex="0"><td><b>${u.id}</b><br><span class="sub">${esc(u.city)} · ${u.model}</span></td><td><span class="chip ${k.sev}">${k.code}${k.odu!=='—'?' · '+k.odu:''}</span> ${esc(k.t)}</td><td>${esc(CATS[u.cat].n)}</td><td><span class="chip ${t.startsWith('Da')?'warn':t.includes('remoto')?'ok':'mode'}">${t}</span></td><td class="n" style="${h>48&&wc==='ok'?'color:var(--warn)':''}">${hrs(h)}</td><td><span class="chip ${wc}">${wl}</span></td></tr>`;}).join('');
   document.querySelectorAll('#a-open tr.row').forEach(r=>r.onclick=()=>openUnit(r.dataset.id));
 }
 function renderUnit(){
   const u=FLEET.find(x=>x.id===selId);if(!u)return go('flotta');const L=live(u);
-  const tabs=[['stato','Stato'],['prest','Prestazioni'],['allarmi','Allarmi'],['interventi','Interventi'],['ricambi','Ricambi'],['scheda','Scheda tecnica']];
+  if(utab==='supporto'&&!(u.sup&&u.sup.status!=='chiusa'))utab='stato';
+  const tabs=[...(u.sup?[['supporto','Diagnosi condivisa 📞']]:[]),['stato','Stato'],['prest','Prestazioni'],['allarmi','Allarmi'],['interventi','Interventi'],['ricambi','Ricambi'],['scheda','Scheda tecnica']];
   let body='';
   if(utab==='stato'){
-    body=(u.alarm?`<div class="advice"><span class="label" style="color:var(--accent)">${KB[u.alarm].code}${KB[u.alarm].odu!=='—'?' / unità esterna '+KB[u.alarm].odu:''} · ${esc(KB[u.alarm].t)} · segnalato a ${esc(CATS[u.cat].n)} ${hrs((Date.now()-u.since)/36e5)} fa</span><span>${insight(u,L)}</span><span class="sub">Stato della segnalazione: <b>${TICKET[u.id]||'Preso in carico'}</b></span></div>`:'')+
+    body=(u.alarm?`<div class="advice"><span class="label" style="color:var(--accent)">${KB[u.alarm].code}${KB[u.alarm].odu!=='—'?' / unità esterna '+KB[u.alarm].odu:''} · ${esc(KB[u.alarm].t)} · segnalato a ${esc(CATS[u.cat].n)} ${hrs((Date.now()-u.since)/36e5)} fa</span><span>${insight(u,L)}</span><span class="sub">Stato della segnalazione: <b>${tkt(u)}</b></span></div><div class="card panel"><div class="sechead"><span class="label">Azioni del centro assistenza su questo allarme</span>${(()=>{const e=escal(u);return e?`<span class="chip ${ESCLV[e.lv][1]}">${ESCLV[e.lv][0]}</span>`:'';})()}</div>${actsHTML(u)}${(()=>{const e=escal(u);return e&&e.lv!=='ok'&&e.lv!=='active'?escCard(u,e).replace('class="escc','class="escc flat'):'';})()}</div>`:'')+
      (L.offline?`<div class="note warn">Nessun dato dal gateway dal ${fmtDT(u.last)}. Athemis ha avvisato il centro assistenza: probabile router del cliente spento o cambio password Wi-Fi.</div>`:'')+
      `<div class="card syn" id="syn">${synoptic(u,L,u.alarm?ALHL[u.alarm]:null)}</div><div id="panels">${statePanels(u,L)}</div>`;}
+  if(utab==='supporto'&&u.sup){const s=u.sup,f=flState(u);if(!f.id)flReplay(u,s);
+    body=`<div class="card panel" style="gap:8px;border-color:#b48cff"><div class="sechead"><span class="label" style="color:#d2b8ff">Richiesta di supporto · ${esc(CATS[u.cat].n)} · ${fmtDT(s.d)}</span><div class="wz-btns" style="margin:0"><button class="btn sm" data-supcall="${u.id}">📞 Chiama il CAT</button><button class="btn sm" data-supclose="${u.id}">Segna come risolta</button></div></div><span style="font-size:15px;line-height:1.5">${esc(s.msg)}</span><span class="sub">Qui sotto c'è la stessa diagnosi che ha fatto il centro assistenza, con i suoi valori. Torna indietro di un passo, cambia un valore e ricalcola, oppure ripartite insieme dal passo 1 durante la telefonata.</span></div>`+(flState(u).id?flowHTML(u,L):`<button class="btn primary" data-flrep="${u.id}">Riapri la sessione condivisa</button>`);}
   if(utab==='prest')body=perfBlock(u,'cop-fig');
   if(utab==='allarmi')body=`<div class="card panel">${alarmHist(u)}</div>`;
   if(utab==='interventi')body=ivTable(u);
@@ -1104,17 +1857,26 @@ function renderUnit(){
 }
 function liveTick(){if(document.getElementById('v-unit').hidden||utab!=='stato')return;const u=FLEET.find(x=>x.id===selId);if(!u)return;const L=live(u);
   const s=document.getElementById('syn');if(s)s.innerHTML=synoptic(u,L,u.alarm?ALHL[u.alarm]:null);const p=document.getElementById('panels');if(p)p.innerHTML=statePanels(u,L);}
-function openUnit(id){selId=id;utab='stato';go('unita-'+id);}
+function openUnit(id){selId=id;utab=FLEET.find(x=>x.id===id).sup&&FLEET.find(x=>x.id===id).sup.status!=='chiusa'?'supporto':'stato';go('unita-'+id);}
 function go(v){if(location.hash!=='#'+v)location.hash=v;else route();}
 function route(){
   const h=location.hash.slice(1)||'flotta';let v=h;
   if(h.startsWith('unita-')){selId=h.slice(6);v='unit';}
   ['flotta','qualita','assistenza','unit'].forEach(k=>document.getElementById('v-'+k).hidden=k!==v);
   document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.go===v||(v==='unit'&&t.dataset.go==='flotta')));
-  if(v==='flotta')renderFleet();if(v==='qualita')renderQuality();if(v==='assistenza')renderAssist();if(v==='unit')renderUnit();
+  if(v==='flotta')renderFleet();if(v==='qualita')renderQuality();if(v==='assistenza'){renderSup();renderEsc();renderAssist();}if(v==='unit')renderUnit();
   window.scrollTo(0,0);
 }
-document.addEventListener('click',e=>{if(utab==='ricambi'&&!document.getElementById('v-unit').hidden&&exClick(e.target,FLEET.find(x=>x.id===selId),renderUnit))return;const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return;}
+document.addEventListener('click',e=>{
+  if(!document.getElementById('v-unit').hidden&&utab==='supporto'&&flowClick(e.target))return;
+  const sg=e.target.closest('[data-supgo],[data-supopen]');if(sg){const id=sg.dataset.supgo||sg.dataset.supopen;selId=id;utab='supporto';if(location.hash!=='#unita-'+id)location.hash='unita-'+id;else renderUnit();return;}
+  const sc=e.target.closest('[data-supcall]');if(sc){const u=FLEET.find(x=>x.id===sc.dataset.supcall);u.sup.status=u.sup.status==='nuova'?'in corso':u.sup.status;toast('Chiamata a '+CATS[u.cat].n+' avviata (simulato): aprite insieme la diagnosi condivisa');supBar();if(!document.getElementById('v-unit').hidden)renderUnit();else renderSup();return;}
+  const sx=e.target.closest('[data-supclose]');if(sx){const u=FLEET.find(x=>x.id===sx.dataset.supclose);u.sup.status='chiusa';toast('Richiesta di supporto chiusa');supBar();utab='stato';renderUnit();return;}
+  const es=e.target.closest('[data-esc]');if(es){go('assistenza');setTimeout(()=>document.getElementById('esc').scrollIntoView({behavior:'smooth'}),60);return;}
+  const th=e.target.closest('[data-thr]');if(th){ESCTHR=+th.dataset.thr;renderEsc();escBar();return;}
+  const so=e.target.closest('[data-escsol]');if(so){const u=FLEET.find(x=>x.id===so.dataset.escsol),ev=escal(u,1);(u.soll||(u.soll=[])).push({d:Date.now(),txt:`${ev.t}. Allarme aperto da ${hrs(ev.age)}${warr(u)[0]==='ok'?' su unità in garanzia':''}: vi chiediamo un riscontro entro 48 ore.`,ans:null});
+    toast('Sollecito inviato a '+CATS[u.cat].n+': compare come avviso urgente nella sua dashboard');renderEsc();escBar();if(!document.getElementById('v-unit').hidden)renderUnit();return;}
+  const cl=e.target.closest('[data-esccli]');if(cl){const u=FLEET.find(x=>x.id===cl.dataset.esccli);toast('E-mail a '+u.client+' a nome REVIS: «Il centro assistenza '+CATS[u.cat].n+' sta cercando di contattarvi» (simulato)');return;}if(utab==='ricambi'&&!document.getElementById('v-unit').hidden&&exClick(e.target,FLEET.find(x=>x.id===selId),renderUnit))return;const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return;}
   const o=e.target.closest('[data-open]');if(o){openUnit(o.dataset.open);return;}
   const st=e.target.closest('[data-st]');if(st){F.st=st.dataset.st;renderFleet();return;}
   const w=e.target.closest('[data-w]');if(w){F.w=w.dataset.w;renderFleet();return;}
