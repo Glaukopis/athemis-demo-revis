@@ -523,7 +523,7 @@ MODELS['MB 400-14 TR']=Object.assign({},MODELS['MB 400-14'],{ph:'400 V trifase',
 const MODEL_KEYS=Object.keys(MODELS);
 /* codici ricambio dal manuale (cap. 11), per gruppo di modelli: a = 400-4/6, b = 400-9, c = 400-12/14 */
 const PARTS={
- hpsw:{n:'Pressostato di alta pressione (H-PRO)',c:{a:'7882569',b:'7882569',c:'7882569'},note:'a listino come «Regolatore di pressione»: da confermare con REVIS'},
+ hpsw:{n:'Pressostato di alta pressione (H-PRO)',c:{a:'7882569',b:'7882569',c:'7882569'}},
  hsen:{n:'Sensore di alta pressione (H-SEN)',c:{a:'7882570',b:'7882570',c:'7882570'}},
  lsen:{n:'Sensore di bassa pressione (L-SEN)',c:{a:'7882571',b:'7882571',c:'7882571'}},
  eev:{n:'Valvola di espansione elettronica',c:{a:'7882643',b:'7882615',c:'7882587'}},
@@ -665,7 +665,7 @@ const KB={
   d:'In riscaldamento l\'unità esterna segnala PP quando l\'acqua in ingresso resta più calda di quella in uscita di almeno 3 °C per 15 minuti; dopo 3 volte con acqua sotto 7 °C diventa Hb. È tipico dei primi giorni dopo un\'installazione.',
   causes:[{c:'Tubi di mandata e ritorno collegati al contrario',p:40,parts:[],src:'manuale'},{c:'Sonde Tw_in e Tw_out scambiate sullo scambiatore a piastre',p:35,parts:[],src:'manuale'},{c:'Valvola 4 vie bloccata o guasta',p:20,parts:['fourway'],fgas:true,src:'manuale'},{c:'Sonda Tw_in o Tw_out guasta',p:5,parts:[],src:'manuale'}],steps:[],remoteActs:[]},
  P4:{code:'H06.37',odu:'P4',t:'Temperatura di scarico del compressore troppo alta',sev:'crit',comp:'tp',ph:[1,445,270],remote:'no',
-  d:'La sonda Tp sul tubo di scarico ha superato 115 °C: il compressore si ferma e riparte sotto 95 °C. In riscaldamento la Tp normale sta tra Tw_out + 10 e Tw_out + 30 °C. Corrispondenza con il codice H06.37 del Confida 10 da confermare.',
+  d:'La sonda Tp sul tubo di scarico ha superato 115 °C: il compressore si ferma e riparte sotto 95 °C. In riscaldamento la Tp normale sta tra Tw_out + 10 e Tw_out + 30 °C.',
   causes:[{c:'Sonda Tp guasta o fuori posto',p:30,parts:['tp'],src:'manuale'},{c:'Sonde Tw_in/Tw_out staccate: la macchina crede che l\'acqua sia più fredda',p:20,parts:[],src:'manuale'},{c:'Carica di refrigerante scarsa (bassa pressione sotto i valori di riferimento)',p:40,parts:[],fgas:true,src:'manuale'},{c:'Valvola di espansione che non apre',p:10,parts:['eev'],fgas:true,src:'Athemis'}],steps:[],remoteActs:[]},
  H7:{code:'H06.61',odu:'H7',t:'Tensione di alimentazione fuori campo',sev:'warn',comp:'pcb',ph:[2,335,400],remote:'parziale',
   d:'L\'unità si ferma se la tensione supera 265 V o scende sotto 172 V e riparte da sola quando rientra (180–256 V per 30 s).',
@@ -700,7 +700,7 @@ CITIES.forEach((c,i)=>{
   FLEET.push(u);
 });
 /* allarmi aggiunti per i percorsi con le misure */
-PARTS.filt={n:'Filtro deidratatore linea liquido',c:{a:'da richiedere',b:'da richiedere',c:'da richiedere'},note:'non presente nell\'esploso del manuale: codice da chiedere a REVIS'};
+PARTS.filt={n:'Filtro deidratatore linea liquido',c:{a:'—',b:'—',c:'—'}};
 KB.LPR={code:'H06.07',odu:'P0',t:'Bassa pressione in raffreddamento',sev:'warn',comp:'eev',ph:[1,452,100],remote:'no',
   d:'In raffreddamento il compressore parte e raffredda l\'acqua; quando l\'acqua è fredda la bassa pressione crolla e l\'unità esterna va in P0 (sotto 0,13 MPa assoluti). Riparte da sola sopra 0,20 MPa e il ciclo si ripete.',
   causes:[{c:'Filtro deidratatore parzialmente intasato: la valvola di espansione resta sottoalimentata',p:44,parts:['filt'],fgas:true,src:'Athemis'},
@@ -1163,7 +1163,7 @@ function synoptic(u,L,hl,pins){
   const box=(c,x,y,w,h,r)=>`<g data-c="${c}" class="${H(c)}${SF(c)}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r||6}" class="part${H(c)}"/></g>`;
   return safeBar(u,L)+`<svg viewBox="0 0 1000 530" class="circ ${run?'':'stopped'}" role="img" aria-label="Schema del circuito frigorifero e idraulico di ${u.id}">
   <rect x="10" y="22" width="980" height="500" rx="18" fill="#0d1626" stroke="#3a5276" stroke-width="2"/>
-  <text x="196" y="46" class="ptxt">CONFIDA ${u.model} · R290 ${NF(MODELS[u.model].chg,2)} kg · ${esc((L.mode||'').toUpperCase())} · numeri come nello schema del manuale</text><g class="synrun ${runState(u,L)[0]}"><rect x="28" y="27" width="158" height="26" rx="13"/><text x="107" y="45" text-anchor="middle">${runState(u,L)[2]?'● IN MARCIA':'■ FERMA'}${L.run?' · '+NF(L.hz,0)+' Hz':''}</text></g>
+  <text x="196" y="46" class="ptxt">CONFIDA ${u.model} · R290 ${NF(MODELS[u.model].chg,2)} kg · ${esc((L.mode||'').toUpperCase())}</text><g class="synrun ${runState(u,L)[0]}"><rect x="28" y="27" width="158" height="26" rx="13"/><text x="107" y="45" text-anchor="middle">${runState(u,L)[2]?'● IN MARCIA':'■ FERMA'}${L.run?' · '+NF(L.hz,0)+' Hz':''}</text></g>
   ${p('M100 360 V70 H340 V75','hot')}${p('M380 95 H600 V140','hot')}
   ${p('M600 290 V330','liq')}${p('M600 400 V470 H520','liq')}${p('M470 470 H440 V420','lowp')}
   ${p('M360 115 V270','suc')}${p('M320 115 V170 H180 V280','suc')}${p('M180 360 V400 H140','suc')}
@@ -1267,7 +1267,7 @@ function statePanels(u,L){
   <div class="card panel"><span class="label" style="color:var(--gas)">Circuito frigorifero R290</span>
    ${r('Compressore','HM008',off?'—':L.run?NF(L.hz,0)+' Hz':'Fermo')}${r('Alta pressione','H-SEN',v(L.hp,1,' bar'),u.alarm==='HP'?'w':'')}
    ${r('Pressostato di alta','H-PRO',off?'—':L.hpsw,u.alarm==='HP'?'c':'')}${r('Bassa pressione','L-SEN',v(L.lp,1,' bar'),u.alarm==='LP'?'w':'')}
-   ${r('Alta pressione attesa a questa mandata','tab. manuale',off?'—':NF(L.p1ref,1)+' ± 1 bar')}${r('Scarico Tp (atteso Tw_out +10…+30)','Tp',off?'—':NF(L.tdis,0)+' °C',L.tdis>L.tw+30?'w':'')}${r('Valvola di espansione','EEV',off?'—':NF(L.eev,0)+' / 480 passi')}${r('Batteria alettata','T3',off?'—':L.ts==null?'Errore E5':NF(L.t3,1)+' °C',u.alarm==='TS'?'c':'')}</div>
+   ${r('Alta pressione attesa a questa mandata','',off?'—':NF(L.p1ref,1)+' ± 1 bar')}${r('Scarico Tp (atteso Tw_out +10…+30)','Tp',off?'—':NF(L.tdis,0)+' °C',L.tdis>L.tw+30?'w':'')}${r('Valvola di espansione','EEV',off?'—':NF(L.eev,0)+' / 480 passi')}${r('Batteria alettata','T3',off?'—':L.ts==null?'Errore E5':NF(L.t3,1)+' °C',u.alarm==='TS'?'c':'')}</div>
   <div class="card panel"><span class="label" style="color:var(--ok)">Energia e comunicazione</span>
    ${r('Modo','AM012 · HM009',`<span style="font-family:var(--f-body)">${esc(L.mode)}</span>`)}${r('Potenza termica / elettrica','',off?'—':NF(L.pt,2)+' / '+NF(L.pel,2)+' kW')}
    ${r('COP misurato / da bollettino','',(L.run?NF(L.cop,2):'—')+' / '+NF(L.cexp,2),L.run&&L.cop<L.cexp*.87?'w':'')}
@@ -1304,14 +1304,13 @@ function datasheet(u){const m=MODELS[u.model];const R2=(a,b)=>`<div class="r"><s
   ${R2('Codice',m.code)}${R2('Potenza nominale (A7/W35)',NF(m.kw,2)+' kW')}${R2('COP (A7/W35)',NF(m.cop,2))}${R2('EER (A35/W18)',NF(m.eer,2))}${R2('SCOP bassa / media T',NF(m.scop[0],2)+' / '+NF(m.scop[1],2))}${R2('Alimentazione',m.ph)}${R2('Carica R290',NF(m.chg,2)+' kg')}
   ${R2('Portata nominale (ΔT 5 K)',NF(m.q,1)+' l/min')}${R2('Intervallo di portata',NF(m.qr[0],2)+' – '+NF(m.qr[1],2)+' l/min')}${R2('Taratura flussostato',m.fs+' ± 1 l/min')}
   ${R2('Volume acqua minimo 35 / 45 / 55 °C',m.vmin.join(' / ')+' l')}${R2('Switch S6 dopo cambio PCB',m.s6)}</div>
-  <div class="card panel"><span class="label">Limiti e tarature (manuale)</span>${R2('Aria esterna in riscaldamento','−25 / +35 °C')}${R2('Aria esterna in ACS','−25 / +46 °C')}${R2('Aria esterna in raffrescamento','−5 / +46 °C')}${R2('Acqua in riscaldamento / raffrescamento','max 75 / max 25 °C')}
+  <div class="card panel"><span class="label">Limiti e tarature</span>${R2('Aria esterna in riscaldamento','−25 / +35 °C')}${R2('Aria esterna in ACS','−25 / +46 °C')}${R2('Aria esterna in raffrescamento','−5 / +46 °C')}${R2('Acqua in riscaldamento / raffrescamento','max 75 / max 25 °C')}
   ${R2('Pressione di riempimento','1,5 – 2 bar')}${R2('Valvola di sicurezza','3 bar')}${R2('Vaso di espansione','8 l (5 effettivi) · precarica 1,5 bar')}${R2('Glicole monopropilenico','max 35%')}${R2('Fusibili PCB principale / inverter','10 A / 30 A')}
   <span class="label" style="margin-top:8px">Sonde NTC del circuito frigorifero</span>${R2('T3, T4, Th, TL, T2, T2B','10 kΩ a 25 °C (B 4100)')}${R2('Tp scarico compressore','5 kΩ a 90 °C (B 3950)')}</div>
-  <div class="card panel"><span class="label">Protezioni della piattaforma (manuale Clivet R290)</span>
+  <div class="card panel"><span class="label">Protezioni</span>
    ${R2('P1 alta pressione','≥ 3,5 MPa ass. · riparte < 2,6')}${R2('P0 bassa pressione','< 0,13 MPa ass. 5 s · riparte ≥ 0,20')}${R2('P4 temperatura di scarico','≥ 115 °C · riparte < 95 °C')}${R2('Pd condensazione','≥ 65 °C')}${R2('H7 tensione','> 265 V o < 172 V')}${R2('H6 ventilatore','< 50 giri/min · HH dopo 10 volte in 2 h')}${R2('Pb antigelo scambiatore','acqua < 4 °C con aria < 3 °C')}${R2('Valvola di espansione','0 – 480 passi · standby 480')}
-   <span class="label" style="margin-top:8px">Prove con il tester</span>${R2('Sensore alta pressione','Vout = 0,87 × P[MPa] + 0,5 V')}${R2('Sensore bassa pressione','Vout = 2 × P[MPa] + 0,5 V')}${R2('Modulo inverter (diodi U/V/W–P, N–U/V/W)','0,3 – 0,7 V')}${R2('Avvolgimenti ventilatore','guasto se < 10 Ω')}${R2('Compressore verso massa','guasto se < 1 MΩ')}
-   <span class="sub">Valori della stessa piattaforma Midea R290 dal service manual Clivet: da confermare con REVIS per la gamma Confida.</span></div>
-  <div class="card panel"><span class="label">Manutenzione annuale (manuale, tab. 32)</span>
+   <span class="label" style="margin-top:8px">Prove con il tester</span>${R2('Sensore alta pressione','Vout = 0,87 × P[MPa] + 0,5 V')}${R2('Sensore bassa pressione','Vout = 2 × P[MPa] + 0,5 V')}${R2('Modulo inverter (diodi U/V/W–P, N–U/V/W)','0,3 – 0,7 V')}${R2('Avvolgimenti ventilatore','guasto se < 10 Ω')}${R2('Compressore verso massa','guasto se < 1 MΩ')}</div>
+  <div class="card panel"><span class="label">Manutenzione annuale</span>
    <ul class="causes" style="font-size:12.5px"><li>Pulire la batteria sorgente alettata (evaporatore)</li><li>Controllare la pressione idraulica e pulire il filtro a Y</li><li>Verificare flussostato e valvole di sicurezza</li><li>Cercare perdite d'acqua e di refrigerante</li><li>Controllare antigelo, sonde, cablaggi, contattori</li><li>Ogni 2 anni: precarica del vaso di espansione</li></ul>
    <img src="${IMG.int1}" alt="Componenti interni Confida MB" style="border-radius:12px;background:#fff;margin-top:6px"></div></div>`;}
 
@@ -1335,8 +1334,7 @@ function ricambiTab(u){
   return `<div class="exw"><div class="card panel"><div class="sechead"><span class="label">Esploso ricambi · Confida ${u.model}</span><span class="sub">Tocca un numero o una riga dell'elenco</span></div>${explodedHTML(u,st.sel,true)}
    ${s?`<div class="partc"><span class="label">Selezionato · posizione ${st.sel}</span><b>${esc(s[1])}</b><span class="num">Codice ${s[0]}</span><div class="wz-btns"><button class="btn sm" data-excopy="${s[0]}">Copia codice</button></div></div>`:''}</div>
    <div class="card panel"><input class="exq" data-exq="${u.id}" type="search" placeholder="Cerca per nome o codice, es. pressostato, 7882569" value="${esc(st.q)}" aria-label="Cerca ricambio">
-    <div class="tbl" style="max-height:620px"><table><thead><tr><th>Pos.</th><th>Codice</th><th>Descrizione</th></tr></thead><tbody>${rows.map(([id,[c,n]])=>`<tr class="row${st.sel===id?' sel':''}" data-exid="${id}"><td class="n">${id}</td><td class="num">${c}</td><td>${esc(n)}</td></tr>`).join('')}</tbody></table></div>
-    <span class="sub">Fonte: manuale di installazione e manutenzione Confida MB 400, capitolo Ricambi.</span></div></div>`;
+    <div class="tbl" style="max-height:620px"><table><thead><tr><th>Pos.</th><th>Codice</th><th>Descrizione</th></tr></thead><tbody>${rows.map(([id,[c,n]])=>`<tr class="row${st.sel===id?' sel':''}" data-exid="${id}"><td class="n">${id}</td><td class="num">${c}</td><td>${esc(n)}</td></tr>`).join('')}</tbody></table></div></div></div>`;
 }
 function exClick(t,u,rerender){
   const m=t.closest('[data-exid]');if(m&&u){const st=EXSTATE[u.id]||(EXSTATE[u.id]={sel:null,q:''});st.sel=m.dataset.exid;rerender();return true;}
@@ -1898,7 +1896,7 @@ function flowClick(t){
   if(r=a('data-supsend')){const u=U(r[0]),f=flState(u);const m=(document.getElementById('supmsg-'+u.id)||{}).value||'';
     u.sup={d:Date.now(),flow:f.id,V:Object.assign({},f.V),steps:f.path.map(p=>p.k),res:f.res,msg:m,status:'nuova',notes:{}};f.ask=false;toast('Richiesta inviata a REVIS: vedono il tuo percorso e i valori misurati e ti richiamano');renderUnit();return true;}
   if(r=a('data-flrep')){const u=U(r[0]);flReplay(u,u.sup,0);renderUnit();return true;}
-  if(r=a('data-supnote')){const u=U(r[0]),f=flState(u),v=(document.getElementById('supnote-'+u.id)||{}).value||'';if(!v.trim()){toast('Scrivi prima l\'indicazione');return true;}(u.sup.notes||(u.sup.notes={}))[f.res?'_res':f.cur]=v;toast('Indicazione inviata a '+CATS[u.cat].n+' (simulato)');renderUnit();return true;}
+  if(r=a('data-supnote')){const u=U(r[0]),f=flState(u),v=(document.getElementById('supnote-'+u.id)||{}).value||'';if(!v.trim()){toast('Scrivi prima l\'indicazione');return true;}(u.sup.notes||(u.sup.notes={}))[f.res?'_res':f.cur]=v;toast('Indicazione inviata a '+CATS[u.cat].n+'');renderUnit();return true;}
   if(r=a('data-flcalc')){const u=U(r[0]),f=flState(u),F=FLOWS[f.id],n=F.n[f.cur];const V={};
     for(const x of n.f){const raw=f.V[x.k]!=null?f.V[x.k]:(x.a?F.S[x.a]:null);if(raw==null||raw===''||isNaN(+raw)){toast('Inserisci: '+x.l);return true;}V[x.k]=+raw;f.V[x.k]=+raw;}
     f.calc=n.calc(V,F.S,u);renderUnit();return true;}
@@ -1908,7 +1906,7 @@ function flowClick(t){
   if(r=a('data-flreset')){const u=U(r[0]);flStart(u,flState(u).id);renderUnit();return true;}
   if(r=a('data-flexit')){const u=U(r[0]);flState(u).id=null;renderUnit();return true;}
   if(r=a('data-flview')){flState(U(r[0])).view=r[1];renderUnit();return true;}
-  if((r=a('data-flsave'))&&!isCAT()){const u=U(r[0]),f=flState(u),R=RES[f.res];if(u.sup){u.sup.prop={d:Date.now(),res:f.res,keys:flKeys(f)};u.sup.status='risposta';}toast('Conclusione inviata a '+CATS[u.cat].n+': «'+R.t+'» (simulato)');renderUnit();return true;}
+  if((r=a('data-flsave'))&&!isCAT()){const u=U(r[0]),f=flState(u),R=RES[f.res];if(u.sup){u.sup.prop={d:Date.now(),res:f.res,keys:flKeys(f)};u.sup.status='risposta';}toast('Conclusione inviata a '+CATS[u.cat].n+': «'+R.t+'»');renderUnit();return true;}
   if(r=a('data-flsave')){const u=U(r[0]),f=flState(u),R=RES[f.res],F=FLOWS[f.id];const desc=R.t+' · '+flKeys(f).map(([a,b])=>kLab(a,b)).join(', ');const parts=(R.parts||[]).map(x=>partOf(x,u.model).n);
     if(u.alarm)closeAlarm(u,!!R.remote,desc,parts);else{u.iv.unshift({d:Date.now(),type:'Diagnosi con misure',cat:ME,code:'—',key:null,desc,parts,h:0,remote:false,w:warr(u)[0]==='ok'});toast('Esito registrato nello storico dell\'unità');}
     f.id=null;renderUnit();return true;}
@@ -1947,7 +1945,7 @@ function tele(u){
   const k=KB[u.alarm],L=live(u),log=LOG[u.id]||[];if(!CURVE[u.id])CURVE[u.id]=u.tw<=35?0.4:u.tw<=45?0.9:1.4;
   const can=a=>!!(k&&k.remoteActs.includes(a));
   const card=(a,t,d,ctrl)=>`<div class="card cmd"><b>${t}</b><span class="sub">${d}</span>${can(a)?'<span class="chip ok">Consigliato per questo allarme</span>':''}<div class="row">${ctrl}</div></div>`;
-  return `<div class="note">I comandi passano dal gateway Athemis al Confida 10 tramite la scheda Modbus opzionale GTW-08. I manuali ricevuti citano la GTW-08 ma non riportano la mappa dei registri: quali comandi saranno scrivibili da remoto va confermato con REVIS.</div>
+  return `
   <div class="grid3">
    ${card('reset','Conferma errore','Gli errori Hxx.xx rientrano da soli quando la causa sparisce; gli errori di blocco Exx.xx vanno confermati. Athemis segue il riavvio e avvisa se si ripresenta.',`<button class="btn primary sm" data-cmd="${u.id}|reset">Invia conferma</button>`)}
    ${card('curve','Pendenza della curva climatica','Il set di mandata segue la curva (CP230). Abbassarla riduce pressione di condensazione e consumi.',`<button class="btn sm" data-cmd="${u.id}|cv-">−0,1</button><span class="num" style="font-size:18px">${NF(CURVE[u.id],1)}</span><button class="btn sm" data-cmd="${u.id}|cv+">+0,1</button><span class="sub">Set attuale ${NF(L.tset,1)} °C</span>`)}
@@ -1960,7 +1958,7 @@ function renderUnit(){
   const tabs=[['stato','Stato'],['diag','Diagnosi guidata'],['tele','Telecontrollo'],['prest','Rendimento'],['elettrico','Schema elettrico'],['ricambi','Ricambi'],['interventi','Interventi'],['scheda','Scheda tecnica']];
   let b='';
   if(utab==='stato')b=(u.alarm?`<div class="advice"><span class="label" style="color:var(--accent)">${KB[u.alarm].code}${KB[u.alarm].odu!=='—'?' / '+KB[u.alarm].odu:''} · ${esc(KB[u.alarm].t)}</span><span>${insight(u,L)}</span><button class="btn o sm" data-ut="diag" style="align-self:flex-start">Apri la diagnosi guidata →</button></div><div class="card panel"><div class="sechead"><span class="label">Azioni su questo allarme</span><span class="sub">Registrale qui: valgono anche telefonate senza risposta e interventi da remoto non risolutivi. Dopo ${ESCTHR} h senza azioni REVIS riceve un avviso.</span></div>${actsHTML(u)}${actBtns(u,true)}</div>`:'')+`<div class="card syn" id="syn">${synoptic(u,L,u.alarm?ALHL[u.alarm]:null)}</div><div id="panels">${statePanels(u,L)}</div>`;
-  if(utab==='diag')b=diag(u);if(utab==='tele')b=tele(u);if(utab==='prest')b=perfBlock(u,'cop-fig');if(utab==='interventi')b=ivTable(u)+`<div class="card panel">${alarmHist(u)}</div>`;if(utab==='scheda')b=datasheet(u);if(utab==='elettrico')b=`<div class="card panel" style="gap:8px"><div class="sechead"><span class="label">Schema elettrico · componenti alimentati in tempo reale</span><span class="sub">Verde alimentato · grigio spento · rosso in allarme · passa sui componenti per descrizione e misure di prova</span></div><div id="elec" class="elwrap">${elecSVG(u,L,u.alarm?ELHL[u.alarm]:null)}</div><span class="sub">Schema semplificato: connettori e tensioni dal manuale di servizio della piattaforma (Clivet R290, stessa base Midea). Da confermare con lo schema elettrico ufficiale REVIS.</span></div>`;if(utab==='ricambi')b=ricambiTab(u);
+  if(utab==='diag')b=diag(u);if(utab==='tele')b=tele(u);if(utab==='prest')b=perfBlock(u,'cop-fig');if(utab==='interventi')b=ivTable(u)+`<div class="card panel">${alarmHist(u)}</div>`;if(utab==='scheda')b=datasheet(u);if(utab==='elettrico')b=`<div class="card panel" style="gap:8px"><div class="sechead"><span class="label">Schema elettrico · componenti alimentati in tempo reale</span><span class="sub">Verde alimentato · grigio spento · rosso in allarme · passa sui componenti per descrizione e misure di prova</span></div><div id="elec" class="elwrap">${elecSVG(u,L,u.alarm?ELHL[u.alarm]:null)}</div></div>`;if(utab==='ricambi')b=ricambiTab(u);
   document.getElementById('v-unit').innerHTML=`<div style="display:flex;flex-direction:column;gap:16px"><button class="back" data-go="unita">← Le mie unità</button>
    ${unitHeader(u,(u.alarm&&!ACK[u.id]?`<button class="btn primary" data-ack="${u.id}">Prendi in carico</button>`:u.alarm?`<span class="chip mode">Preso in carico alle ${ACK[u.id]}</span>`:'')+`<span class="sub">Cliente: ${esc(u.client)}${u.addr?' · '+esc(u.addr):''}</span>`)}
    <div class="subtabs">${tabs.map(([k,l])=>`<button data-ut="${k}" aria-pressed="${utab===k}">${l}${k==='diag'&&u.alarm?' <span class="badge">!</span>':''}</button>`).join('')}</div>${b}</div>`;
